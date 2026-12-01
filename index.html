@@ -186,7 +186,7 @@ if(BOARD){
 function drawTick(){
  const box=$("#ticker"); box.hidden=!tickList.length; if(!tickList.length)return;
  const p=tickList[tickAt%tickList.length], state=p.state||(p.answered?"답글 완료":"확인 중");
- box.replaceChildren(el("div",{className:"tick"},el("span",{className:"tk",textContent:p.summary?p.tail+" · "+p.summary:"🔒 접수된 예약"}),el("span",{className:"st st-"+state,textContent:state})));
+ box.replaceChildren(el("div",{className:"tick"},el("span",{className:"tk",textContent:p.summary?p.tail+" · "+p.summary:p.tail?p.tail+" · 접수된 예약":"🔒 접수된 예약"}),el("span",{className:"st st-"+state,textContent:state})));
 }
 function ticker(list){tickList=list;drawTick()}
 setInterval(()=>{if(!document.hidden&&tickList.length>1){tickAt++;drawTick()}},3000);
