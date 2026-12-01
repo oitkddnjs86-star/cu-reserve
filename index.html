@@ -37,6 +37,7 @@ textarea,input{font:inherit;width:100%;border:1px solid #cfc7b8;border-radius:10
 .row{display:flex;gap:8px;margin-top:10px} .row button,.row a{flex:1;text-align:center;padding:12px;font-weight:900;font-size:14px;border-radius:10px;text-decoration:none}
 .go{background:#c8101e;color:#fff} #order .two input{flex:1} #sheet textarea{height:130px} .go:disabled{opacity:.35} .kk{background:#fee500;color:#191600} .x{background:#eee7db}
 #zoom img{width:100%}
+.keep{display:flex;gap:8px;margin-top:8px;white-space:normal} .keepbtn{flex:1;text-align:center;text-decoration:none;font:inherit;font-size:13px;font-weight:800;border-radius:10px;padding:10px;cursor:pointer;border:1px solid #2c241a;background:#fff;color:#2c241a}
 footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8a8378;line-height:1.7}
 </style></head><body>
 <header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 접수 → 답글 확인</p><a class="jump" href="#video">🎬 신상 영상 보고 주문하기</a> <a class="jump" id="bjump" href="#board" hidden>📋 내 예약 확인</a> <a class="jump liq" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 페이지 (19세 이상)</a></header>
@@ -48,7 +49,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <li><b>모든 예약 마감은 오전 9시까지</b>입니다.</li>
 <li>받는 날은 상품별 <b>📦 예상 입고</b>를 확인해 주세요. 입고 상황에 따라 달라질 수 있고, 확정 답글로 다시 알려드려요.</li>
 <li>이 페이지에서는 결제·배송이 되지 않습니다. 매장에서 받고 결제합니다.</li>
-<li>과일·수육 카드 할인가는 BC·NH농협·하나카드(개인)로 결제할 때 적용돼요. 일부 간편결제는 제외되고 1회 최대 4,000원 할인이에요.</li></ol></details>
+<li>접수 화면에서 <b>합계</b>와 <b>결제할인 적용 예상 금액</b>을 보여드려요. 실제 할인은 매장 결제 때 적용돼요.</li><li>과일·수육: BC·NH농협·하나카드(개인), 일부 간편결제 제외, 1회 최대 4,000원 할인.</li><li>홈파티플래터: 12/2부터 포켓CU 멤버십QR 스캔 후 BC·하나카드 결제, 1회 최대 15,000원(기간 5회).</li></ol></details>
 <div id="list"></div>
 <h2>다른 상품 예약 (직접 적기)</h2><div class="when">모든 예약 마감은 오전 9시까지</div><div class="desc">📦 예상 입고: 확인 후 답글로 안내<br>목록에 없는 매장 판매 상품을 적어 주세요. 발주 가능 여부와 가격은 확인 후 알려드려요. 담배·주류는 받지 않습니다.</div>
 <form id="custom"><input id="cname" placeholder="상품명 (예: 서울우유 1L)" maxlength="40" aria-label="상품명"><input id="cqty" type="number" min="1" max="99" value="1" aria-label="수량"><button>담기</button></form><ul id="mine"></ul>
@@ -68,10 +69,11 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <input id="memo" placeholder="요청 메모 (선택 · 문의만 적어도 됩니다)" maxlength="100" aria-label="요청 메모" style="margin-top:6px">
 <textarea id="msg" readonly aria-label="접수 내용" style="margin-top:6px"></textarea>
 <p id="said" role="status">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
+<div id="after"></div>
 <div class="row"><button class="go" id="submit">접수하기</button><button type="button" class="x" id="close">닫기</button></div></form></dialog>
 <dialog id="zoom"><img alt=""><div class="row"><button class="x">닫기</button></div></dialog>
 <script>
-const DATA=[{"name": "크리스마스 케익", "until": "2026-12-07T09:00:00+09:00", "when": "12/7(월) 오전 9시까지", "desc": "상품마다 1개 한정 · 선착순 · 12월 3주차부터 순차 입고", "eta": "12월 3주차부터 순차 입고", "items": [{"code": "8809844305362", "name": "다마고치 쿠키앤크림 케익 (480g)", "normal": 0, "price": 28000, "pay": 0, "method": "", "memo": "초·케익칼 동봉", "img": "img/8809844305362.jpg"}, {"code": "8801068946321", "name": "포켓몬 초코롤 케익 (430g)", "normal": 0, "price": 23000, "pay": 0, "method": "", "memo": "케익칼 동봉", "img": "img/8801068946321.jpg"}, {"code": "8800361441922", "name": "홀리데이 마카롱팩 16구 (352g)", "normal": 0, "price": 20000, "pay": 0, "method": "", "memo": "", "img": "img/8800361441922.jpg"}, {"code": "3187670006369", "name": "파스키에 라즈베리 타르트 (220g)", "normal": 0, "price": 12900, "pay": 0, "method": "", "memo": "", "img": "img/3187670006369.jpg"}, {"code": "7622202203671", "name": "오레오 치즈케이크 (210g)", "normal": 0, "price": 12900, "pay": 0, "method": "", "memo": "", "img": "img/7622202203671.jpg"}, {"code": "3187670614748", "name": "파스키에 마카롱 12구 (154g)", "normal": 0, "price": 11900, "pay": 0, "method": "", "memo": "", "img": "img/3187670614748.jpg"}]}, {"name": "과일 · 수육 (12/1~15)", "until": "2026-12-15T09:00:00+09:00", "when": "12/15(화) 오전 9시까지", "desc": "받고 싶은 날을 적어 주세요 · 재고 상황에 따라 조기 마감", "eta": "접수 후 1~2일 (확정 답글로 안내)", "items": [{"code": "8809572423260", "name": "설향딸기 500g", "normal": 15800, "price": 13900, "pay": 11120, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8809572423260.jpg"}, {"code": "8809572423246", "name": "꼬마감귤 500g", "normal": 4500, "price": 3100, "pay": 2480, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8809572423246.jpg"}, {"code": "8803694134899", "name": "도드람 삼겹 수육용 500g", "normal": 18400, "price": 17400, "pay": 13920, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8803694134899.jpg"}, {"code": "8803694142283", "name": "도드람 앞다리 수육용 1kg", "normal": 18600, "price": 17400, "pay": 13920, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8803694142283.jpg"}]}, {"name": "영상 속 상품 주문", "until": "2026-12-14T09:00:00+09:00", "when": "모든 예약 마감은 오전 9시까지", "desc": "발주 가능 여부와 받는 날은 확인 후 알려드려요", "eta": "발주 확인 후 답글로 안내", "items": [{"code": "8801043073080", "name": "농심 볶음너구리 매콤마요", "normal": 0, "price": 1900, "pay": 0, "method": "", "memo": "12/3부터 발주 · 수량 제한", "img": "img/8801043073080.jpg"}, {"code": "8800387753986", "name": "딥핑 트러플불고기 김밥", "normal": 0, "price": 4200, "pay": 0, "method": "", "memo": "", "img": "img/8800387753986.jpg"}, {"code": "8801753118323", "name": "연세 생크림쫀득볼", "normal": 0, "price": 2800, "pay": 0, "method": "", "memo": "", "img": "img/8801753118323.jpg"}, {"code": "8801753118040", "name": "연세 씨앗호떡생크림빵", "normal": 0, "price": 3600, "pay": 0, "method": "", "memo": "", "img": "img/8801753118040.jpg"}, {"code": "8809962988850", "name": "무제 토스트", "normal": 0, "price": 3000, "pay": 0, "method": "", "memo": "", "img": "img/8809962988850.jpg"}, {"code": "8800361441724", "name": "무제 쿠키샌드", "normal": 0, "price": 2700, "pay": 0, "method": "", "memo": "", "img": "img/8800361441724.jpg"}, {"code": "8809411845482", "name": "무제 씬쿠키", "normal": 0, "price": 2800, "pay": 0, "method": "", "memo": "", "img": "img/8809411845482.jpg"}, {"code": "8800361441700", "name": "무제 마카롱", "normal": 0, "price": 3500, "pay": 0, "method": "", "memo": "", "img": "img/8800361441700.jpg"}, {"code": "8809543051546", "name": "홈파티플래터 싱글", "normal": 0, "price": 10900, "pay": 0, "method": "", "memo": "12/2 출시 · 할인 행사 예정", "img": "img/8809543051546.jpg"}, {"code": "8809897980578", "name": "홈파티플래터 더블", "normal": 0, "price": 19900, "pay": 0, "method": "", "memo": "12/2 출시 · 할인 행사 예정", "img": "img/8809897980578.jpg"}, {"code": "8809897980295", "name": "홈파티플래터 모둠", "normal": 0, "price": 29900, "pay": 0, "method": "", "memo": "12/2 출시 · 할인 행사 예정", "img": "img/8809897980295.jpg"}]}], $=s=>document.querySelector(s), won=n=>n.toLocaleString()+"원";
+const DATA=[{"name": "크리스마스 케익", "until": "2026-12-07T09:00:00+09:00", "when": "12/7(월) 오전 9시까지", "desc": "상품마다 1개 한정 · 선착순 · 12월 3주차부터 순차 입고", "eta": "12월 3주차부터 순차 입고", "items": [{"code": "8809844305362", "name": "다마고치 쿠키앤크림 케익 (480g)", "normal": 0, "price": 28000, "pay": 0, "method": "", "memo": "초·케익칼 동봉", "cap": 0, "img": "img/8809844305362.jpg"}, {"code": "8801068946321", "name": "포켓몬 초코롤 케익 (430g)", "normal": 0, "price": 23000, "pay": 0, "method": "", "memo": "케익칼 동봉", "cap": 0, "img": "img/8801068946321.jpg"}, {"code": "8800361441922", "name": "홀리데이 마카롱팩 16구 (352g)", "normal": 0, "price": 20000, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8800361441922.jpg"}, {"code": "3187670006369", "name": "파스키에 라즈베리 타르트 (220g)", "normal": 0, "price": 12900, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/3187670006369.jpg"}, {"code": "7622202203671", "name": "오레오 치즈케이크 (210g)", "normal": 0, "price": 12900, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/7622202203671.jpg"}, {"code": "3187670614748", "name": "파스키에 마카롱 12구 (154g)", "normal": 0, "price": 11900, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/3187670614748.jpg"}]}, {"name": "과일 · 수육 (12/1~15)", "until": "2026-12-15T09:00:00+09:00", "when": "12/15(화) 오전 9시까지", "desc": "입고일은 확정 답글로 안내 · 재고 상황에 따라 조기 마감", "eta": "접수 후 1~2일 (확정 답글로 안내)", "items": [{"code": "8809572423260", "name": "설향딸기 500g", "normal": 15800, "price": 13900, "pay": 11120, "method": "BC·NH농협·하나카드", "memo": "", "cap": 4000, "img": "img/8809572423260.jpg"}, {"code": "8809572423246", "name": "꼬마감귤 500g", "normal": 4500, "price": 3100, "pay": 2480, "method": "BC·NH농협·하나카드", "memo": "", "cap": 4000, "img": "img/8809572423246.jpg"}, {"code": "8803694134899", "name": "도드람 삼겹 수육용 500g", "normal": 18400, "price": 17400, "pay": 13920, "method": "BC·NH농협·하나카드", "memo": "", "cap": 4000, "img": "img/8803694134899.jpg"}, {"code": "8803694142283", "name": "도드람 앞다리 수육용 1kg", "normal": 18600, "price": 17400, "pay": 13920, "method": "BC·NH농협·하나카드", "memo": "", "cap": 4000, "img": "img/8803694142283.jpg"}]}, {"name": "영상 속 상품 주문", "until": "2026-12-14T09:00:00+09:00", "when": "모든 예약 마감은 오전 9시까지", "desc": "발주 가능 여부와 받는 날은 확인 후 알려드려요", "eta": "발주 확인 후 답글로 안내", "items": [{"code": "8801043073080", "name": "농심 볶음너구리 매콤마요", "normal": 0, "price": 1900, "pay": 0, "method": "", "memo": "12/3부터 발주 · 수량 제한", "cap": 0, "img": "img/8801043073080.jpg"}, {"code": "8800387753986", "name": "딥핑 트러플불고기 김밥", "normal": 0, "price": 4200, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8800387753986.jpg"}, {"code": "8801753118323", "name": "연세 생크림쫀득볼", "normal": 0, "price": 2800, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8801753118323.jpg"}, {"code": "8801753118040", "name": "연세 씨앗호떡생크림빵", "normal": 0, "price": 3600, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8801753118040.jpg"}, {"code": "8809962988850", "name": "무제 토스트", "normal": 0, "price": 3000, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8809962988850.jpg"}, {"code": "8800361441724", "name": "무제 쿠키샌드", "normal": 0, "price": 2700, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8800361441724.jpg"}, {"code": "8809411845482", "name": "무제 씬쿠키", "normal": 0, "price": 2800, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8809411845482.jpg"}, {"code": "8800361441700", "name": "무제 마카롱", "normal": 0, "price": 3500, "pay": 0, "method": "", "memo": "", "cap": 0, "img": "img/8800361441700.jpg"}, {"code": "8809543051546", "name": "홈파티플래터 싱글", "normal": 10900, "price": 9900, "pay": 5940, "method": "BC·하나카드", "memo": "12/2부터 · 멤버십QR 스캔", "cap": 15000, "img": "img/8809543051546.jpg"}, {"code": "8809897980578", "name": "홈파티플래터 더블", "normal": 19900, "price": 17900, "pay": 10740, "method": "BC·하나카드", "memo": "12/2부터 · 멤버십QR 스캔", "cap": 15000, "img": "img/8809897980578.jpg"}, {"code": "8809897980295", "name": "홈파티플래터 모둠", "normal": 29900, "price": 26900, "pay": 16140, "method": "BC·하나카드", "memo": "12/2부터 · 멤버십QR 스캔", "cap": 15000, "img": "img/8809897980295.jpg"}]}], $=s=>document.querySelector(s), won=n=>n.toLocaleString()+"원";
 let cart={}; try{cart=JSON.parse(localStorage.getItem("food-cart")||"{}")}catch(e){}
 const el=(t,p={},...c)=>{const n=Object.assign(document.createElement(t),p);n.append(...c);return n};
 const ALL=DATA.flatMap(g=>g.items.map(i=>({...i,group:g.name,eta:g.eta,closed:Date.now()>Date.parse(g.until)})));
@@ -79,6 +81,13 @@ let mine=[]; try{mine=JSON.parse(localStorage.getItem("food-mine")||"[]")}catch(
 for(const k of Object.keys(cart)) if(!ALL.some(i=>i.code===k&&!i.closed)) delete cart[k];
 function save(){try{localStorage.setItem("food-cart",JSON.stringify(cart));localStorage.setItem("food-mine",JSON.stringify(mine))}catch(e){}}
 function set(code,n,max){n=Math.max(0,Math.min(n,max));n?cart[code]=n:delete cart[code];save();draw()}
+// 합계와 결제할인 예상액 (결제수단별 1회 한도 반영)
+function money(){
+ const sel=ALL.filter(i=>cart[i.code]), total=sel.reduce((a,i)=>a+i.price*cart[i.code],0), by={};
+ for(const i of sel)if(i.pay&&i.cap){const b=by[i.method]||(by[i.method]={raw:0,cap:i.cap});b.raw+=(i.price-i.pay)*cart[i.code]}
+ const cuts=Object.entries(by).map(([m,b])=>({m,v:Math.min(b.raw,b.cap),capped:b.raw>b.cap}));
+ return {sel,total,cuts,pay:total-cuts.reduce((a,c)=>a+c.v,0)};
+}
 function draw(){
  const part=v=>DATA.filter(g=>g.name.startsWith("영상 속")===v).flatMap(g=>{const closed=Date.now()>Date.parse(g.until), max=g.name.includes("케익")?1:20;
   return [el("h2",{textContent:g.name}),el("div",{className:"when",textContent:closed?"예약 마감":g.when}),el("div",{className:"desc",textContent:g.desc}),el("div",{className:"eta",textContent:"📦 예상 입고: "+g.eta}),
@@ -95,17 +104,20 @@ function draw(){
  $("#list").replaceChildren(...part(false)); $("#vlist").replaceChildren(...part(true));
  const sel=ALL.filter(i=>cart[i.code]);
  $("#mine").replaceChildren(...mine.map((m,k)=>el("li",{},el("span",{textContent:`${m.name} ${m.qty}개`}),el("button",{type:"button",textContent:"빼기",ariaLabel:m.name+" 빼기",onclick:()=>{mine.splice(k,1);save();draw()}}))));
- const t=[sel.length?`${sel.reduce((a,i)=>a+cart[i.code],0)}개 · ${won(sel.reduce((a,i)=>a+i.price*cart[i.code],0))}`:"",mine.length?`직접 적은 상품 ${mine.length}건`:""].filter(Boolean).join(" + ");
+ const $m=money();
+ const t=[sel.length?`${sel.reduce((a,i)=>a+cart[i.code],0)}개 · ${won($m.total)}${$m.cuts.length?" → 카드할인 시 "+won($m.pay):""}`:"",mine.length?`직접 적은 상품 ${mine.length}건`:""].filter(Boolean).join(" + ");
  $("#sum").textContent=t||"담은 상품이 없어요";
 }
 function msg(){
  const sel=ALL.filter(i=>cart[i.code]);
- const total=sel.reduce((a,i)=>a+i.price*cart[i.code],0);
+ const $m=money();
  const eta=[...new Set([...sel.map(i=>`${i.group.split(" (")[0].replace(" 주문","")}: ${i.eta}`),...(mine.length?["직접 적은 상품: 확인 후 답글로 안내"]:[])])];
  $("#msg").value=["[예약]",...sel.map(i=>`· ${i.name} ${cart[i.code]}개`),...mine.map(m=>`· (직접) ${m.name} ${m.qty}개`),
-  ...(sel.length?[`합계 ${won(total)} (카드 할인 전)`]:[]),...(eta.length?["[예상 입고]",...eta]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
+  ...(sel.length?[`합계 ${won($m.total)}`]:[]),...$m.cuts.map(c=>`${c.m} 할인 -${won(c.v)}${c.capped?" (1회 한도)":""}`),...($m.cuts.length?[`결제할인 적용 시 ${won($m.pay)} (예상)`]:[]),...(eta.length?["[예상 입고]",...eta]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
+ // 게시판은 300자까지: 넘치면 예상 입고 안내는 빼고 접수 (페이지에는 그대로 보임)
+ if($("#msg").value.length>300&&eta.length){const all=$("#msg").value, from=all.indexOf("[예상 입고]"), memoAt=all.indexOf("메모: ",from);$("#msg").value=(all.slice(0,from)+(memoAt<0?"":all.slice(memoAt))).trim()}
 }
-$("#open").onclick=()=>{msg();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))};
+$("#open").onclick=()=>{msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))};
 $("#custom").onsubmit=ev=>{ev.preventDefault();const name=$("#cname").value.trim(), qty=Math.max(1,Math.min(99,parseInt($("#cqty").value)||1));if(!name)return;mine.push({name,qty});$("#cname").value="";$("#cqty").value=1;save();draw()};
 function show(d){d.showModal();history.pushState({dlg:1},"")}
 const shut=()=>history.state&&history.state.dlg?history.back():document.querySelectorAll("dialog[open]").forEach(d=>d.close());
@@ -122,7 +134,20 @@ if(BOARD){
  $("#memo").oninput=msg;
  const call=async body=>{const r=await fetch(BOARD,body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}:undefined);return r.json()};
  const load=async()=>{try{const r=await call();$("#blist").replaceChildren(...r.list.map(p=>el("li",{},"🔒 접수된 예약",el("small",{textContent:p.time+" · "+(p.answered?"답글 완료":"확인 중")}))))}catch(e){}};
- const showMine=list=>$("#mylist").replaceChildren(...list.map(m=>el("li",{},m.text,el("small",{textContent:m.time}),el("em",{textContent:m.reply?"↳ 점주 답글: "+m.reply:"↳ 자동 안내: "+AUTO}))));
+ // 접수 내용 + 확인 주소를 본인 문자앱이나 공유(카카오톡 나에게 등)로 남기기.
+// 주소의 #my= 뒤에는 뒷자리·확인번호가 들어 있어 누르면 바로 답글이 보임 (본인 보관용, 서버로는 안 감)
+const CHECK="https://oitkddnjs86-star.github.io/cu-reserve/#check";
+function keep(text,tail,pin){
+ const link=CHECK.replace("#check","#my="+btoa(tail+"."+pin).replace(/=+$/,""));
+ const body=["[CU청주우미린중앙점 예약 접수]",text,"전화 뒷자리 "+tail,"예약 상태·점주 답글 보기: "+link,"※ 확정 답글을 받아야 예약이 확정돼요.","※ 이 주소를 누르면 내 예약이 보이니 본인만 보관하세요."].join("\n");
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const sms=el("a",{className:"keepbtn",textContent:"📲 문자로 보내기",href:"sms:"+(ios?"&":"?")+"body="+encodeURIComponent(body)});
+ const share=el("button",{type:"button",className:"keepbtn",textContent:"공유·복사"});
+ share.onclick=async()=>{if(navigator.share){try{await navigator.share({text:body});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(body);share.textContent="복사했어요"}catch(e){share.textContent="복사가 안 돼요. 화면을 캡처해 주세요"}};
+ return el("div",{className:"keep"},sms,share);
+}
+ const showMine=(list,tail,pin)=>$("#mylist").replaceChildren(...list.map(m=>el("li",{},m.text,el("small",{textContent:m.time}),el("em",{textContent:m.reply?"↳ 점주 답글: "+m.reply:"↳ 자동 안내: "+AUTO}),keep(m.text,tail,pin))));
  $("#order").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("#said").textContent=t;
   const q={action:"write",tail:$("#who").value,pin:$("#pin").value,text:$("#msg").value};
   if(!Object.keys(cart).length&&!mine.length&&!$("#memo").value.trim())return say("상품을 담거나 요청 메모를 적어 주세요.");
@@ -133,12 +158,17 @@ if(BOARD){
   try{const r=await call(q);if(!r.ok){say(r.error);$("#submit").disabled=false;return}
    for(const k of Object.keys(cart))delete cart[k];mine.length=0;$("#memo").value="";save();draw();
    say(AUTO+" '내 예약 확인'에서 같은 번호로 확인해 주세요.");
-   $("#bt").value=q.tail;$("#bp").value=q.pin;showMine([{text:q.text,time:"방금",reply:""}]);load()}
+   $("#bt").value=q.tail;$("#bp").value=q.pin;showMine([{text:q.text,time:"방금",reply:""}],q.tail,q.pin);$("#after").replaceChildren(keep(q.text,q.tail,q.pin),el("p",{textContent:"문자앱이 열리면 본인 번호를 넣어 보내 주세요. 예약 내용과 확인 주소가 남아요."}));load()}
   catch(e){say("전송하지 못했어요. 잠시 후 다시 해주세요.");$("#submit").disabled=false}};
  $("#bw").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("#bs").textContent=t;
   const q={action:"check",tail:$("#bt").value,pin:$("#bp").value};
   if(q.tail.length!==4||q.pin.length<4)return say("전화번호 뒷자리 4자리와 확인번호를 입력해 주세요.");
-  say("확인하는 중…");try{const r=await call(q);if(!r.ok){$("#mylist").replaceChildren();return say(r.error)}say("내 예약 "+r.mine.length+"건");showMine(r.mine)}catch(e){say("불러오지 못했어요. 잠시 후 다시 해주세요.")}};
+  say("확인하는 중…");try{const r=await call(q);if(!r.ok){$("#mylist").replaceChildren();return say(r.error)}say("내 예약 "+r.mine.length+"건");showMine(r.mine,q.tail,q.pin)}catch(e){say("불러오지 못했어요. 잠시 후 다시 해주세요.")}};
  load();
+ // 내 예약 주소(#my=…)로 들어오면 번호를 읽어 바로 조회하고, 주소창에서는 지움
+ const h=location.hash.match(/^#my=([A-Za-z0-9+/]+)/);
+ if(h){history.replaceState(history.state,"",location.pathname+location.search+"#check");
+  try{const [t,p]=atob(h[1]).split(".");$("#bt").value=t;$("#bp").value=p;$("#bw").requestSubmit()}catch(e){}}
+ if(location.hash==="#check")setTimeout(()=>$("#board").scrollIntoView(),300);
 }
 </script></body></html>
