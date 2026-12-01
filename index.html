@@ -40,7 +40,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <main>
 <details open><summary>📌 예약 방법 (꼭 읽어 주세요)</summary><ol>
 <li>원하는 상품의 <b>담기</b>를 누르고 수량을 정합니다.</li>
-<li>아래 <b>예약 문구 만들기</b>를 누르고 받는 날과 연락 받을 이름(닉네임)을 적습니다.</li>
+<li>아래 <b>예약 문구 만들기</b>를 누르고 <b>전화번호 뒷자리 4자리</b>와 받는 날을 적습니다.</li>
 <li><b>문구 복사</b> 후 <b>오픈톡 열기</b>에서 채팅창에 붙여넣어 보내 주세요.</li>
 <li><b>담기만으로는 예약되지 않습니다.</b> 채팅으로 보내고 점주 확인을 받아야 접수됩니다.</li>
 <li>목록에 없는 상품은 맨 아래 <b>직접 적기</b>에 써 주세요.</li>
@@ -57,7 +57,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <a class="liqbox" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 가격·예약주류 보러 가기<small>19세 이상 · 매장 방문 수령(신분증 확인)</small></a></main>
 <footer>가격·수량은 본부와 매장 재고 상황에 따라 달라질 수 있습니다. 한정 상품은 문의 순서와 확보 상황에 따라 예약이 어려울 수 있습니다.</footer>
 <div id="bar"><span id="sum">담은 상품이 없어요</span><button id="open">예약 문구 만들기</button></div>
-<dialog id="sheet"><h3>예약 문구</h3><input id="who" placeholder="이름 또는 닉네임" maxlength="20"><div style="height:6px"></div><input id="day" placeholder="받고 싶은 날 (예: 12/10 저녁)" maxlength="30"><div style="height:6px"></div><textarea id="msg" readonly></textarea><p id="said">복사한 뒤 오픈톡에 붙여넣어 보내야 접수됩니다.</p>
+<dialog id="sheet"><h3>예약 문구</h3><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><div style="height:6px"></div><input id="day" placeholder="받고 싶은 날 (예: 12/10 저녁)" maxlength="30"><div style="height:6px"></div><textarea id="msg" readonly></textarea><p id="said">복사한 뒤 오픈톡에 붙여넣어 보내야 접수됩니다.</p>
 <div class="row"><button class="go" id="copy">문구 복사</button><a class="kk" href="https://open.kakao.com/o/ptqZlQwi" target="_blank" rel="noopener">오픈톡 열기</a><button class="x" id="close">닫기</button></div></dialog>
 <dialog id="zoom"><img alt=""><div class="row"><button class="x">닫기</button></div></dialog>
 <script>
@@ -92,12 +92,12 @@ function msg(){
  const sel=ALL.filter(i=>cart[i.code]);
  const total=sel.reduce((a,i)=>a+i.price*cart[i.code],0);
  $("#msg").value=["[예약 신청] CU청주우미린중앙점",...sel.map(i=>`· ${i.name} ${cart[i.code]}개 (${won(i.price*cart[i.code])})`),...(sel.length?[`합계 ${won(total)} (카드 할인 전)`]:[]),
-  ...(mine.length?["[직접 요청 · 가격 확인 필요]",...mine.map(m=>`· ${m.name} ${m.qty}개`)]:[]),`이름: ${$("#who").value}`,`받는 날: ${$("#day").value}`].join("\n");
+  ...(mine.length?["[직접 요청 · 가격 확인 필요]",...mine.map(m=>`· ${m.name} ${m.qty}개`)]:[]),`전화번호 뒷자리: ${$("#who").value}`,`받는 날: ${$("#day").value}`].join("\n");
 }
 $("#open").onclick=()=>{if(!Object.keys(cart).length&&!mine.length){alert("상품을 담거나 적어 주세요");return}msg();$("#said").textContent="복사한 뒤 오픈톡에 붙여넣어 보내야 접수됩니다.";show($("#sheet"))};
 $("#custom").onsubmit=ev=>{ev.preventDefault();const name=$("#cname").value.trim(), qty=Math.max(1,Math.min(99,parseInt($("#cqty").value)||1));if(!name)return;mine.push({name,qty});$("#cname").value="";$("#cqty").value=1;save();draw()};
-$("#who").oninput=$("#day").oninput=msg;
-$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#msg").value)}catch(e){$("#msg").select();document.execCommand("copy")}$("#said").textContent="복사했어요. 오픈톡에 붙여넣어 보내 주세요."};
+$("#who").oninput=()=>{$("#who").value=$("#who").value.replace(/\D/g,"").slice(0,4);msg()};$("#day").oninput=msg;
+$("#copy").onclick=async()=>{if($("#who").value.length!==4){$("#said").textContent="전화번호 뒷자리 4자리를 입력해 주세요.";$("#who").focus();return}try{await navigator.clipboard.writeText($("#msg").value)}catch(e){$("#msg").select();document.execCommand("copy")}$("#said").textContent="복사했어요. 오픈톡에 붙여넣어 보내 주세요."};
 function show(d){d.showModal();history.pushState({dlg:1},"")}
 const shut=()=>history.state&&history.state.dlg?history.back():document.querySelectorAll("dialog[open]").forEach(d=>d.close());
 addEventListener("popstate",()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close()));
