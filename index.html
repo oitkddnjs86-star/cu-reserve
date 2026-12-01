@@ -47,11 +47,14 @@ textarea,input{font:inherit;width:100%;border:1px solid #cfc7b8;border-radius:10
 .st{display:inline-block;margin-top:5px;padding:2px 10px;border-radius:30px;font-size:12px;font-weight:900;background:#8a8378;color:#fff} .st-상품준비중{background:#a86a00} .st-픽업대기{background:#c8101e} .st-픽업완료{background:#0a6b40} .pub{font-size:12px;line-height:1.5;margin:8px 0 0}
 #ticker{height:34px;overflow:hidden;padding:0 12px;font-size:13px;font-weight:800} .tick{height:34px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;animation:up .45s ease} .tk{overflow:hidden;text-overflow:ellipsis;min-width:0} .tick .st{margin:0;flex:none} @keyframes up{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}} @media(prefers-reduced-motion:reduce){.tick{animation:none}}
 #ticker{background:#fff;border-bottom:1px solid #e8e1d5}
+#topbar{display:flex;align-items:center;gap:6px;min-height:36px;padding-right:8px} #tickwrap{flex:1;min-width:0} #swap{flex:none;margin-left:auto;font-size:12px;font-weight:900;text-decoration:none;border-radius:30px;padding:5px 11px;white-space:nowrap}
+#swap{background:#7a1428;color:#fff} #topbar{background:#fff;border-bottom:1px solid #e8e1d5} #ticker{border:0!important;background:none!important}
+#topbar{position:sticky;top:0;z-index:4;height:37px} section,h2{scroll-margin-top:44px}
 footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8a8378;line-height:1.7}
 </style></head><body>
 <div id="alarm" role="status" hidden></div>
-<div id="ticker" aria-label="접수 현황" hidden></div>
-<header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 접수 → 답글 확인</p><a class="jump" href="#video">🎬 신상 영상 보고 주문하기</a> <a class="jump" id="bjump" href="#board" hidden>📋 내 예약 확인</a> <a class="jump liq" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 페이지 (19세 이상)</a></header>
+<div id="topbar"><div id="tickwrap"><div id="ticker" aria-label="접수 현황" hidden></div></div><a id="swap" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 19+ ›</a></div>
+<header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 접수 → 답글 확인</p><a class="jump" href="#video">🎬 신상 영상 보고 주문하기</a> <a class="jump" id="bjump" href="#board" hidden>📋 내 예약 확인</a></header>
 <main>
 <details><summary>📌 예약 방법 (눌러서 펼쳐 보기)</summary><ol>
 <li>원하는 상품의 <b>담기</b>를 누릅니다. 목록에 없는 상품은 <b>직접 적기</b>에 써서 담아 주세요.</li>
@@ -71,8 +74,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <section id="video"><h2>🎬 CU 신상 영상</h2><div class="desc">11월 4~5주차 CU 신상 · 미미의 미미(美味) · CU 공식 유튜브(씨유튜브)</div>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/LzTiufiXorg?rel=0&playsinline=1" title="11월 4~5주차 CU 신상 · 미미의 미미(美味)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="more"><a href="https://youtu.be/LzTiufiXorg" target="_blank" rel="noopener">유튜브에서 열기</a> · <a href="https://www.youtube.com/playlist?list=PLcs09YuSz9w0" target="_blank" rel="noopener">지난 회차 모아보기</a></p>
-<div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section>
-<a class="liqbox" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 가격·예약주류 보러 가기<small>19세 이상 · 매장 방문 수령(신분증 확인)</small></a></main>
+<div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section></main>
 <footer>가격·수량은 본부와 매장 재고 상황에 따라 달라질 수 있습니다. 한정 상품은 문의 순서와 확보 상황에 따라 예약이 어려울 수 있습니다.</footer>
 <div id="bar"><span id="sum">담은 상품이 없어요</span><button id="open">예약 접수</button></div>
 <dialog id="sheet"><h3>예약 접수</h3><form id="order">
