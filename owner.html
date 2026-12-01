@@ -80,5 +80,7 @@ $("#reload").onclick=()=>{$("#msg").textContent="";load()};
 $("#out").onclick=()=>{KEY="";drafts={};try{localStorage.removeItem("owner-key")}catch(e){}$("#keep").checked=false;lock("잠갔어요.")};
 // 1분마다 새로고침 (답글을 쓰는 중이면 건너뜀)
 setInterval(()=>{if(!$("#app").hidden&&!document.hidden&&!busy&&document.activeElement.tagName!=="TEXTAREA")load()},60000);
+// 예약 페이지의 확인창에서 넘어온 경우: 한 번만 쓰고 바로 지움
+try{const k=sessionStorage.getItem("owner-key-once");if(k){sessionStorage.removeItem("owner-key-once");KEY=k}}catch(e){}
 if(KEY)load();
 </script></body></html>
