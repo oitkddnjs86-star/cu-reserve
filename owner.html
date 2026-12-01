@@ -21,6 +21,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 inherit;background
 <label><input type="checkbox" id="keep"> 이 휴대폰에 기억하기 (본인 휴대폰에서만)</label>
 <button class="main" style="width:100%">열기</button><div id="lmsg" role="status"></div>
 <p class="note">손님 정보가 보이는 화면입니다. 주소와 비밀번호를 다른 사람에게 알려주지 마세요.</p></form>
+<p id="wait" class="note" hidden>점주 화면을 불러오는 중이에요… 몇 초 걸려요.</p>
 <main id="app" hidden>
 <div id="top"><button data-f="todo" class="on">처리 필요</button><button data-f="open">진행중</button><button data-f="done">픽업완료</button><button id="reload">새로고침</button><button id="out">잠그기</button></div>
 <div id="msg" role="status"></div><div id="list"></div>
@@ -34,15 +35,15 @@ const el=(t,p={},...c)=>{const n=Object.assign(document.createElement(t),p);n.ap
 let KEY="",LIST=[],filter="todo",drafts={},busy=false;
 try{KEY=localStorage.getItem("owner-key")||"";$("#keep").checked=!!KEY}catch(e){}
 const call=async body=>(await fetch(BOARD,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"admin",key:KEY,...body})})).json();
-function lock(text){$("#app").hidden=true;$("#login").hidden=false;$("#lmsg").textContent=text||"";LIST=[];$("#list").replaceChildren()}
+function lock(text){$("#wait").hidden=true;$("#app").hidden=true;$("#login").hidden=false;$("#lmsg").textContent=text||"";LIST=[];$("#list").replaceChildren()}
 async function load(){
  try{const r=await call({cmd:"list"});
   if(!r.ok)return lock(r.error);
   if(!r.list)return lock("게시판 스크립트가 아직 새 버전이 아니에요.");
-  LIST=r.list;$("#login").hidden=true;$("#app").hidden=false;$("#lmsg").textContent="";
+  LIST=r.list;$("#wait").hidden=true;$("#login").hidden=true;$("#app").hidden=false;$("#lmsg").textContent="";
   try{$("#keep").checked?localStorage.setItem("owner-key",KEY):localStorage.removeItem("owner-key")}catch(e){}
   draw()}
- catch(e){($("#app").hidden?$("#lmsg"):$("#msg")).textContent="불러오지 못했어요. 잠시 후 다시 해주세요."}
+ catch(e){if($("#app").hidden){$("#wait").hidden=true;$("#login").hidden=false;$("#lmsg").textContent="불러오지 못했어요. 잠시 후 다시 해주세요."}else $("#msg").textContent="불러오지 못했어요. 잠시 후 다시 해주세요."}
 }
 async function act(body,done){
  if(busy)return;busy=true;$("#msg").textContent="처리 중…";
@@ -82,5 +83,6 @@ $("#out").onclick=()=>{KEY="";drafts={};try{localStorage.removeItem("owner-key")
 setInterval(()=>{if(!$("#app").hidden&&!document.hidden&&!busy&&document.activeElement.tagName!=="TEXTAREA")load()},60000);
 // 예약 페이지의 확인창에서 넘어온 경우: 한 번만 쓰고 바로 지움
 try{const k=sessionStorage.getItem("owner-key-once");if(k){sessionStorage.removeItem("owner-key-once");KEY=k}}catch(e){}
-if(KEY)load();
+// 이미 비밀번호가 있으면 입력칸을 감추고 바로 불러옴 (두 번 입력하지 않게)
+if(KEY){$("#login").hidden=true;$("#wait").hidden=false;load()}
 </script></body></html>
