@@ -119,7 +119,6 @@ function draw(){
     const pr=el("div",{className:"pr"}); if(i.normal>i.price)pr.append(el("s",{textContent:won(i.normal)})); pr.append(won(i.price));
     const info=el("div",{className:"info"},el("div",{className:"nm",textContent:i.name}),pr);
     if(i.pay)info.append(el("div",{className:"pay",textContent:i.method+" "+won(i.pay)}));
-    info.append(el("div",{className:"low",textContent:"최저 "+won(low(i).v)+" ("+low(i).m+")"}));
     if(i.memo)info.append(el("div",{className:"memo",textContent:i.memo}));
     const n=cart[i.code]||0;
     info.append(n?el("div",{className:"step"},el("button",{textContent:"−",ariaLabel:i.name+" 수량 줄이기",onclick:()=>set(i.code,n-1,max)}),el("b",{textContent:n+"개"}),el("button",{textContent:"+",ariaLabel:i.name+" 수량 늘리기",onclick:()=>set(i.code,n+1,max)}))
