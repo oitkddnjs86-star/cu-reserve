@@ -41,6 +41,7 @@ textarea,input{font:inherit;width:100%;border:1px solid #cfc7b8;border-radius:10
 #alarm{background:#c8101e;color:#fff;font-weight:900;font-size:15px;text-align:center;padding:11px 10px;} [hidden]#alarm{display:none}
 .grp{background:#f7f4ee;border:1px solid #e8e1d5;text-align:left;border-radius:10px;padding:9px 11px;margin-top:7px;font-size:13px;line-height:1.55;font-weight:600;white-space:normal} .grp b{display:block;font-size:14px} .grp span{display:block;opacity:.8;font-weight:400} .grp strong{display:block;font-size:16px;text-align:right} .ptotal{font-weight:900;font-size:15px;text-align:right;margin-top:8px} .ptotal.green{color:#0a6b40}
 .low{font-size:13px;font-weight:900;color:#c8101e}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:800;word-break:keep-all} .tot b{font-size:17px;white-space:nowrap} .tot.hi b{font-size:21px;color:#c8101e} .sumf{font-size:12px;color:#8a8378;text-align:right}
 footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8a8378;line-height:1.7}
 </style></head><body>
 <div id="alarm" role="status" hidden></div>
@@ -94,11 +95,12 @@ function best(units,caps){
  [...units].sort((a,b)=>(b.disc-b.price*0.1)-(a.disc-a.price*0.1)).forEach(u=>{
   let eff=u.pool?Math.min(u.disc,left[u.pool]??0):0; if(u.sub)eff=Math.min(eff,left[u.sub]??0);
   const cj=Math.round(u.price*0.9); let m="청주페이", pay=cj;
-  if(eff>0&&u.price-eff<cj){m=u.method;pay=u.price-eff;left[u.pool]-=eff;if(u.sub)left[u.sub]-=eff}
+  if(eff>0&&u.price-eff<=cj){m=u.method;pay=u.price-eff;left[u.pool]-=eff;if(u.sub)left[u.sub]-=eff}
   const g=G[m]||(G[m]={m,sum:0,pay:0,items:{}}); g.sum+=u.price; g.pay+=pay; const x=g.items[u.name]||(g.items[u.name]={q:0,pay:0,over:0}); x.q++; x.pay+=pay;
   if(u.disc>0&&eff<u.disc)x.over++; // 1회 한도 때문에 할인을 다 못 받은 수량
  });
- return Object.values(G).sort((a,b)=>(a.m==="청주페이")-(b.m==="청주페이"));
+ const order=m=>["네이버페이","비씨카드","씨유페이"].includes(m)?["네이버페이","비씨카드","씨유페이"].indexOf(m):m==="청주페이"?9:5;
+ return Object.values(G).sort((a,b)=>order(a.m)-order(b.m));
 }
 // 합계와 최저 결제 예상액
 function money(){
@@ -135,16 +137,18 @@ function msg(){
  const $m=money();
  const eta=[...new Set([...sel.map(i=>`${i.group.split(" (")[0].replace(" 주문","")}: ${i.eta}`),...(mine.length?["직접 적은 상품: 확인 후 답글로 안내"]:[])])];
  $("#msg").value=["[예약]",...sel.map(i=>`· ${i.name} ${cart[i.code]}개`),...mine.map(m=>`· (직접) ${m.name} ${m.qty}개`),
-  ...(sel.length?[`합계 ${won($m.total)}`]:[]),...(sel.length?[...$m.groups.map(g=>`${g.m}${g.m==="청주페이"?" 체감":""} ${won(g.pay)}`),`최저 결제 합계 ${won($m.pay)} (예상)`]:[]),...(eta.length?["[예상 입고]",...eta]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
+  ...(sel.length?[...$m.groups.map(g=>`${g.m}${g.m==="청주페이"?" 체감":""} ${won(g.pay)}`),`일반 결제 ${won($m.total)}`,`나눠 결제 ${won($m.pay)}`,`청주페이 한번에 체감 ${won(Math.round($m.total*0.9))}`]:[]),...(eta.length?["[예상 입고]",...eta]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
  // 게시판은 300자까지: 넘치면 예상 입고 안내는 빼고 접수 (페이지에는 그대로 보임)
  if($("#msg").value.length>300&&eta.length){const all=$("#msg").value, from=all.indexOf("[예상 입고]"), memoAt=all.indexOf("메모: ",from);$("#msg").value=(all.slice(0,from)+(memoAt<0?"":all.slice(memoAt))).trim()}
 }
 // 접수 화면의 결제 안내
 function paybox(){
  const $m=money(), box=$("#paybox"); box.replaceChildren(); if(!$m.sel.length)return;
- box.append(el("div",{className:"ptotal",textContent:"합계 "+won($m.total)}));
- $m.groups.forEach((g,n)=>box.append(el("div",{className:"grp"},el("b",{textContent:["①","②","③","④"][n]+" "+g.m+(g.m==="청주페이"?" 결제 (체감가)":" 결제")}),el("span",{textContent:Object.entries(g.items).map(([name,x])=>name+" "+x.q+"개\n  "+$m.info[name]+" → 결제 "+won(x.pay)+(x.over?" (할인 한도 초과)":"")).join("\n"),style:"white-space:pre-line"}),el("strong",{textContent:won(g.sum)+" → "+won(g.pay)}))));
- box.append(el("div",{className:"ptotal green",textContent:"가장 싸게 결제하면 "+won($m.pay)+" (예상)"}));
+ $m.groups.forEach(g=>box.append(el("div",{className:"grp"},el("b",{textContent:g.m==="청주페이"?"청주페이 결제 시 (체감가)":g.m+" 결제 시"}),el("span",{textContent:Object.entries(g.items).map(([name,x])=>name+" "+x.q+"개 → "+won(x.pay)+(x.over?" (할인 한도 초과)":"")+"\n  "+$m.info[name]).join("\n"),style:"white-space:pre-line"}),el("strong",{textContent:won(g.pay)}))));
+ const row=(a,b,c)=>el("div",{className:"tot"+(c?" "+c:"")},el("span",{textContent:a}),el("b",{textContent:b}));
+ box.append(row("일반 결제 시",won($m.total)),row("나눠 결제 시 최종가",won($m.pay),"hi"));
+ if($m.groups.length>1)box.append(el("div",{className:"sumf",textContent:"= "+$m.groups.map(g=>won(g.pay)).join(" + ")}));
+ box.append(row("청주페이 한 번에 결제 시 체감가",won(Math.round($m.total*0.9))));
 }
 $("#open").onclick=()=>{paybox();msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))};
 $("#custom").onsubmit=ev=>{ev.preventDefault();const name=$("#cname").value.trim(), qty=Math.max(1,Math.min(99,parseInt($("#cqty").value)||1));if(!name)return;mine.push({name,qty});$("#cname").value="";$("#cqty").value=1;save();draw()};
