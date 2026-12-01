@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CU 청주우미린중앙점 예약상품</title>
 <meta property="og:type" content="website"><meta property="og:title" content="📢 [예약] CU 청주우미린중앙점 12월 예약상품">
-<meta property="og:description" content="크리스마스 케익 · 과일 · 수육 · 담고 문구를 복사해 오픈톡에 남겨 주세요">
+<meta property="og:description" content="크리스마스 케익 · 과일 · 수육 · 담기 → 예약 접수 → 답글 확인">
 <meta property="og:image" content="https://oitkddnjs86-star.github.io/cu-reserve/img/og.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,39 +34,40 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(92vw,520px);margin:aut
 dialog h3{font-size:18px;margin-bottom:8px} dialog p{font-size:13px;line-height:1.6;color:#4d473e;margin:6px 0}
 textarea,input{font:inherit;width:100%;border:1px solid #cfc7b8;border-radius:10px;padding:9px;font-size:14px} textarea{height:170px}
 .row{display:flex;gap:8px;margin-top:10px} .row button,.row a{flex:1;text-align:center;padding:12px;font-weight:900;font-size:14px;border-radius:10px;text-decoration:none}
-.go{background:#c8101e;color:#fff} .kk{background:#fee500;color:#191600} .x{background:#eee7db}
+.go{background:#c8101e;color:#fff} #order .two input{flex:1} #sheet textarea{height:130px} .go:disabled{opacity:.35} .kk{background:#fee500;color:#191600} .x{background:#eee7db}
 #zoom img{width:100%}
 footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8a8378;line-height:1.7}
 </style></head><body>
-<header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 문구 복사 → 오픈톡에 붙여넣기</p><a class="jump" href="#video">🎬 신상 영상 보고 주문하기</a> <a class="jump" id="bjump" href="#board" hidden>💬 비밀 게시판</a> <a class="jump liq" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 페이지 (19세 이상)</a></header>
+<header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 접수 → 답글 확인</p><a class="jump" href="#video">🎬 신상 영상 보고 주문하기</a> <a class="jump" id="bjump" href="#board" hidden>📋 내 예약 확인</a> <a class="jump liq" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 페이지 (19세 이상)</a></header>
 <main>
 <details open><summary>📌 예약 방법 (꼭 읽어 주세요)</summary><ol>
-<li>원하는 상품의 <b>담기</b>를 누르고 수량을 정합니다.</li>
-<li>아래 <b>예약 문구 만들기</b>를 누르고 <b>전화번호 뒷자리 4자리</b>와 받는 날을 적습니다.</li>
-<li><b>문구 복사</b> 후 <b>오픈톡 열기</b>에서 채팅창에 붙여넣어 보내 주세요.</li>
-<li><b>담기만으로는 예약되지 않습니다.</b> 채팅으로 보내고 점주 확인을 받아야 접수됩니다.</li>
-<li>목록에 없는 상품은 맨 아래 <b>직접 적기</b>에 써 주세요.</li>
+<li>원하는 상품의 <b>담기</b>를 누릅니다. 목록에 없는 상품은 <b>직접 적기</b>에 써서 담아 주세요.</li>
+<li>아래 <b>예약 접수</b>를 눌러 <b>전화번호 뒷자리 4자리, 확인번호, 받는 날</b>을 적고 <b>접수하기</b>를 누릅니다.</li>
+<li>접수한 글은 <b>점주만 봅니다.</b> <b>내 예약 확인</b>에서 같은 번호를 넣고 답글을 확인해 주세요. <b>답글을 받아야 예약이 확정됩니다.</b></li>
 <li><b>모든 예약 마감은 오전 9시까지</b>입니다.</li>
 <li>이 페이지에서는 결제·배송이 되지 않습니다. 매장에서 받고 결제합니다.</li>
 <li>카드 할인가는 포켓CU 멤버십QR 스캔 후 해당 카드로 결제할 때 적용되며 한도가 있습니다(과일·수육 1회 최대 4,000원).</li></ol></details>
 <div id="list"></div>
 <h2>다른 상품 예약 (직접 적기)</h2><div class="when">모든 예약 마감은 오전 9시까지</div><div class="desc">목록에 없는 매장 판매 상품을 적어 주세요. 발주 가능 여부와 가격은 확인 후 알려드려요. 담배·주류는 받지 않습니다.</div>
 <form id="custom"><input id="cname" placeholder="상품명 (예: 서울우유 1L)" maxlength="40" aria-label="상품명"><input id="cqty" type="number" min="1" max="99" value="1" aria-label="수량"><button>담기</button></form><ul id="mine"></ul>
-<section id="board" hidden><h2>💬 비밀 게시판</h2><div class="desc">예약·문의를 남겨 주세요. <b>내용은 점주만 봅니다.</b> 담배·주류 요청은 받지 않아요.</div>
-<form id="bw" class="box"><div class="two"><input id="bt" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="bp" type="password" placeholder="확인번호 (숫자 4~8자리)" maxlength="8" inputmode="numeric" autocomplete="new-password" aria-label="확인번호"></div>
-<textarea id="bx" maxlength="300" placeholder="예: 서울우유 1L 2개, 내일 저녁에 받고 싶어요" aria-label="내용"></textarea>
-<div class="two"><button class="go">비밀글 등록</button><button type="button" class="x" id="bc">내 글·답글 확인</button></div>
-<div id="bs" role="status"></div><div class="desc">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</div></form>
+<section id="board" hidden><h2>📋 내 예약 확인</h2><div class="desc">접수할 때 넣은 번호로 내 예약과 점주 답글을 봅니다.</div>
+<form id="bw" class="box"><div class="two"><input id="bt" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="bp" type="password" placeholder="확인번호" maxlength="8" inputmode="numeric" autocomplete="off" aria-label="확인번호"></div>
+<div class="two"><button class="go">내 예약·답글 확인</button></div><div id="bs" role="status"></div></form>
 <ul id="mylist" class="posts"></ul><ul id="blist" class="posts"></ul></section>
 <section id="video"><h2>🎬 CU 신상 영상</h2><div class="desc">11월 4~5주차 CU 신상 · 미미의 미미(美味) · CU 공식 유튜브(씨유튜브)</div>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/LzTiufiXorg?rel=0&playsinline=1" title="11월 4~5주차 CU 신상 · 미미의 미미(美味)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="more"><a href="https://youtu.be/LzTiufiXorg" target="_blank" rel="noopener">유튜브에서 열기</a> · <a href="https://www.youtube.com/playlist?list=PLcs09YuSz9w0" target="_blank" rel="noopener">지난 회차 모아보기</a></p>
-<div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 문구를 보내 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section>
+<div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section>
 <a class="liqbox" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 가격·예약주류 보러 가기<small>19세 이상 · 매장 방문 수령(신분증 확인)</small></a></main>
 <footer>가격·수량은 본부와 매장 재고 상황에 따라 달라질 수 있습니다. 한정 상품은 문의 순서와 확보 상황에 따라 예약이 어려울 수 있습니다.</footer>
-<div id="bar"><span id="sum">담은 상품이 없어요</span><button id="open">예약 문구 만들기</button></div>
-<dialog id="sheet"><h3>예약 문구</h3><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><div style="height:6px"></div><input id="day" placeholder="받고 싶은 날 (예: 12/10 저녁)" maxlength="30"><div style="height:6px"></div><textarea id="msg" readonly></textarea><p id="said">복사한 뒤 오픈톡에 붙여넣어 보내야 접수됩니다.</p>
-<div class="row"><button class="go" id="copy">문구 복사</button><a class="kk" href="https://open.kakao.com/o/ptqZlQwi" target="_blank" rel="noopener">오픈톡 열기</a><button class="x" id="close">닫기</button></div></dialog>
+<div id="bar"><span id="sum">담은 상품이 없어요</span><button id="open">예약 접수</button></div>
+<dialog id="sheet"><h3>예약 접수</h3><form id="order">
+<div class="two"><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="pin" type="password" placeholder="확인번호 4~8자리" maxlength="8" inputmode="numeric" autocomplete="new-password" aria-label="확인번호"></div>
+<input id="day" placeholder="받고 싶은 날 (예: 12/10 저녁)" maxlength="30" aria-label="받는 날" style="margin-top:6px">
+<input id="memo" placeholder="요청 메모 (선택 · 문의만 적어도 됩니다)" maxlength="100" aria-label="요청 메모" style="margin-top:6px">
+<textarea id="msg" readonly aria-label="접수 내용" style="margin-top:6px"></textarea>
+<p id="said" role="status">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
+<div class="row"><button class="go" id="submit">접수하기</button><button type="button" class="x" id="close">닫기</button></div></form></dialog>
 <dialog id="zoom"><img alt=""><div class="row"><button class="x">닫기</button></div></dialog>
 <script>
 const DATA=[{"name": "크리스마스 케익", "until": "2026-12-07T09:00:00+09:00", "when": "12/7(월) 오전 9시까지", "desc": "상품마다 1개 한정 · 선착순 · 12월 3주차부터 순차 입고", "items": [{"code": "8809844305362", "name": "다마고치 쿠키앤크림 케익 (480g)", "normal": 0, "price": 28000, "pay": 0, "method": "", "memo": "초·케익칼 동봉", "img": "img/8809844305362.jpg"}, {"code": "8801068946321", "name": "포켓몬 초코롤 케익 (430g)", "normal": 0, "price": 23000, "pay": 0, "method": "", "memo": "케익칼 동봉", "img": "img/8801068946321.jpg"}, {"code": "8800361441922", "name": "홀리데이 마카롱팩 16구 (352g)", "normal": 0, "price": 20000, "pay": 0, "method": "", "memo": "", "img": "img/8800361441922.jpg"}, {"code": "3187670006369", "name": "파스키에 라즈베리 타르트 (220g)", "normal": 0, "price": 12900, "pay": 0, "method": "", "memo": "", "img": "img/3187670006369.jpg"}, {"code": "7622202203671", "name": "오레오 치즈케이크 (210g)", "normal": 0, "price": 12900, "pay": 0, "method": "", "memo": "", "img": "img/7622202203671.jpg"}, {"code": "3187670614748", "name": "파스키에 마카롱 12구 (154g)", "normal": 0, "price": 11900, "pay": 0, "method": "", "memo": "", "img": "img/3187670614748.jpg"}]}, {"name": "과일 · 수육 (12/1~15)", "until": "2026-12-15T09:00:00+09:00", "when": "12/15(화) 오전 9시까지", "desc": "받고 싶은 날을 적어 주세요 · 재고 상황에 따라 조기 마감", "items": [{"code": "8809572423260", "name": "설향딸기 500g", "normal": 15800, "price": 13900, "pay": 11120, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8809572423260.jpg"}, {"code": "8809572423246", "name": "꼬마감귤 500g", "normal": 4500, "price": 3100, "pay": 2480, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8809572423246.jpg"}, {"code": "8803694134899", "name": "도드람 삼겹 수육용 500g", "normal": 18400, "price": 17400, "pay": 13920, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8803694134899.jpg"}, {"code": "8803694142283", "name": "도드람 앞다리 수육용 1kg", "normal": 18600, "price": 17400, "pay": 13920, "method": "BC·NH농협·하나카드", "memo": "", "img": "img/8803694142283.jpg"}]}, {"name": "영상 속 상품 주문", "until": "2026-12-14T09:00:00+09:00", "when": "모든 예약 마감은 오전 9시까지", "desc": "발주 가능 여부와 받는 날은 확인 후 알려드려요", "items": [{"code": "8801043073080", "name": "농심 볶음너구리 매콤마요", "normal": 0, "price": 1900, "pay": 0, "method": "", "memo": "12/3부터 발주 · 수량 제한", "img": "img/8801043073080.jpg"}, {"code": "8800387753986", "name": "딥핑 트러플불고기 김밥", "normal": 0, "price": 4200, "pay": 0, "method": "", "memo": "", "img": "img/8800387753986.jpg"}, {"code": "8801753118323", "name": "연세 생크림쫀득볼", "normal": 0, "price": 2800, "pay": 0, "method": "", "memo": "", "img": "img/8801753118323.jpg"}, {"code": "8801753118040", "name": "연세 씨앗호떡생크림빵", "normal": 0, "price": 3600, "pay": 0, "method": "", "memo": "", "img": "img/8801753118040.jpg"}, {"code": "8809962988850", "name": "무제 토스트", "normal": 0, "price": 3000, "pay": 0, "method": "", "memo": "", "img": "img/8809962988850.jpg"}, {"code": "8800361441724", "name": "무제 쿠키샌드", "normal": 0, "price": 2700, "pay": 0, "method": "", "memo": "", "img": "img/8800361441724.jpg"}, {"code": "8809411845482", "name": "무제 씬쿠키", "normal": 0, "price": 2800, "pay": 0, "method": "", "memo": "", "img": "img/8809411845482.jpg"}, {"code": "8800361441700", "name": "무제 마카롱", "normal": 0, "price": 3500, "pay": 0, "method": "", "memo": "", "img": "img/8800361441700.jpg"}, {"code": "8809543051546", "name": "홈파티플래터 싱글", "normal": 0, "price": 10900, "pay": 0, "method": "", "memo": "12/2 출시 · 할인 행사 예정", "img": "img/8809543051546.jpg"}, {"code": "8809897980578", "name": "홈파티플래터 더블", "normal": 0, "price": 19900, "pay": 0, "method": "", "memo": "12/2 출시 · 할인 행사 예정", "img": "img/8809897980578.jpg"}, {"code": "8809897980295", "name": "홈파티플래터 모둠", "normal": 0, "price": 29900, "pay": 0, "method": "", "memo": "12/2 출시 · 할인 행사 예정", "img": "img/8809897980295.jpg"}]}], $=s=>document.querySelector(s), won=n=>n.toLocaleString()+"원";
@@ -99,13 +100,11 @@ function draw(){
 function msg(){
  const sel=ALL.filter(i=>cart[i.code]);
  const total=sel.reduce((a,i)=>a+i.price*cart[i.code],0);
- $("#msg").value=["[예약 신청] CU청주우미린중앙점",...sel.map(i=>`· ${i.name} ${cart[i.code]}개 (${won(i.price*cart[i.code])})`),...(sel.length?[`합계 ${won(total)} (카드 할인 전)`]:[]),
-  ...(mine.length?["[직접 요청 · 가격 확인 필요]",...mine.map(m=>`· ${m.name} ${m.qty}개`)]:[]),`전화번호 뒷자리: ${$("#who").value}`,`받는 날: ${$("#day").value}`].join("\n");
+ $("#msg").value=[`[예약] 받는 날: ${$("#day").value}`,...sel.map(i=>`· ${i.name} ${cart[i.code]}개`),...mine.map(m=>`· (직접) ${m.name} ${m.qty}개`),
+  ...(sel.length?[`합계 ${won(total)} (카드 할인 전)`]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
 }
-$("#open").onclick=()=>{if(!Object.keys(cart).length&&!mine.length){alert("상품을 담거나 적어 주세요");return}msg();$("#said").textContent="복사한 뒤 오픈톡에 붙여넣어 보내야 접수됩니다.";show($("#sheet"))};
+$("#open").onclick=()=>{msg();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))};
 $("#custom").onsubmit=ev=>{ev.preventDefault();const name=$("#cname").value.trim(), qty=Math.max(1,Math.min(99,parseInt($("#cqty").value)||1));if(!name)return;mine.push({name,qty});$("#cname").value="";$("#cqty").value=1;save();draw()};
-$("#who").oninput=()=>{$("#who").value=$("#who").value.replace(/\D/g,"").slice(0,4);msg()};$("#day").oninput=msg;
-$("#copy").onclick=async()=>{if($("#who").value.length!==4){$("#said").textContent="전화번호 뒷자리 4자리를 입력해 주세요.";$("#who").focus();return}try{await navigator.clipboard.writeText($("#msg").value)}catch(e){$("#msg").select();document.execCommand("copy")}$("#said").textContent="복사했어요. 오픈톡에 붙여넣어 보내 주세요."};
 function show(d){d.showModal();history.pushState({dlg:1},"")}
 const shut=()=>history.state&&history.state.dlg?history.back():document.querySelectorAll("dialog[open]").forEach(d=>d.close());
 addEventListener("popstate",()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close()));
@@ -115,19 +114,28 @@ draw();
 const BOARD="https://script.google.com/macros/s/AKfycbxvOSFTurdEuSJzR2zA-sOKeQQn_tym5YGnNa0NSF-FdqtLbSe4FxVeITumfs8kkWYz2g/exec";
 if(BOARD){
  $("#board").hidden=false; $("#bjump").hidden=false;
- const digits=(q,n)=>$(q).oninput=()=>$(q).value=$(q).value.replace(/\D/g,"").slice(0,n); digits("#bt",4); digits("#bp",8);
- const say=t=>$("#bs").textContent=t;
+ const digits=(q,n)=>$(q).addEventListener("input",()=>$(q).value=$(q).value.replace(/\D/g,"").slice(0,n)); digits("#bt",4); digits("#bp",8); digits("#who",4); digits("#pin",8);
+ $("#day").oninput=$("#memo").oninput=msg;
  const call=async body=>{const r=await fetch(BOARD,body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}:undefined);return r.json()};
- const load=async()=>{try{const r=await call();$("#blist").replaceChildren(...r.list.map(p=>el("li",{},"🔒 비밀글입니다",el("small",{textContent:p.time+" · "+(p.answered?"답글 완료":"확인 중")}))))}catch(e){say("게시판을 불러오지 못했어요.")}};
- const send=async(action,btn)=>{const q={action,tail:$("#bt").value,pin:$("#bp").value,text:$("#bx").value.trim()};
-  if(q.tail.length!==4)return say("전화번호 뒷자리 4자리를 입력해 주세요.");if(q.pin.length<4)return say("확인번호 숫자 4~8자리를 입력해 주세요.");if(action==="write"&&!q.text)return say("내용을 적어 주세요.");
-  btn.disabled=true;say("보내는 중…");
-  try{const r=await call(q);if(!r.ok)say(r.error);else if(action==="write"){$("#bx").value="";say("등록했어요. 같은 번호로 답글을 확인해 주세요.");load()}
-   else{say("내 글 "+r.mine.length+"건");$("#mylist").replaceChildren(...r.mine.map(m=>el("li",{},m.text,el("small",{textContent:m.time}),el("em",{textContent:m.reply?"↳ 점주 답글: "+m.reply:"↳ 아직 답글이 없어요"}))))}}
-  catch(e){say("전송하지 못했어요. 잠시 후 다시 해주세요.")}
-  btn.disabled=false};
- $("#bw").onsubmit=ev=>{ev.preventDefault();send("write",ev.submitter)};
- $("#bc").onclick=ev=>send("check",ev.target);
+ const load=async()=>{try{const r=await call();$("#blist").replaceChildren(...r.list.map(p=>el("li",{},"🔒 접수된 예약",el("small",{textContent:p.time+" · "+(p.answered?"답글 완료":"확인 중")}))))}catch(e){}};
+ const showMine=list=>$("#mylist").replaceChildren(...list.map(m=>el("li",{},m.text,el("small",{textContent:m.time}),el("em",{textContent:m.reply?"↳ 점주 답글: "+m.reply:"↳ 아직 답글이 없어요"}))));
+ $("#order").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("#said").textContent=t;
+  const q={action:"write",tail:$("#who").value,pin:$("#pin").value,text:$("#msg").value};
+  if(!Object.keys(cart).length&&!mine.length&&!$("#memo").value.trim())return say("상품을 담거나 요청 메모를 적어 주세요.");
+  if(q.tail.length!==4)return say("전화번호 뒷자리 4자리를 입력해 주세요.");
+  if(q.pin.length<4)return say("확인번호 숫자 4~8자리를 정해 주세요.");
+  if(!$("#day").value.trim())return say("받고 싶은 날을 적어 주세요.");
+  if(q.text.length>300)return say("상품이 많아요. 나눠서 접수해 주세요.");
+  $("#submit").disabled=true;say("접수하는 중…");
+  try{const r=await call(q);if(!r.ok){say(r.error);$("#submit").disabled=false;return}
+   for(const k of Object.keys(cart))delete cart[k];mine.length=0;$("#memo").value="";save();draw();
+   say("접수했어요! '내 예약 확인'에서 같은 번호로 답글을 확인해 주세요.");
+   $("#bt").value=q.tail;$("#bp").value=q.pin;showMine([{text:q.text,time:"방금",reply:""}]);load()}
+  catch(e){say("전송하지 못했어요. 잠시 후 다시 해주세요.");$("#submit").disabled=false}};
+ $("#bw").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("#bs").textContent=t;
+  const q={action:"check",tail:$("#bt").value,pin:$("#bp").value};
+  if(q.tail.length!==4||q.pin.length<4)return say("전화번호 뒷자리 4자리와 확인번호를 입력해 주세요.");
+  say("확인하는 중…");try{const r=await call(q);if(!r.ok){$("#mylist").replaceChildren();return say(r.error)}say("내 예약 "+r.mine.length+"건");showMine(r.mine)}catch(e){say("불러오지 못했어요. 잠시 후 다시 해주세요.")}};
  load();
 }
 </script></body></html>
