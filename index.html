@@ -42,6 +42,8 @@ textarea,input{font:inherit;width:100%;border:1px solid #cfc7b8;border-radius:10
 .grp{background:#f7f4ee;border:1px solid #e8e1d5;text-align:left;border-radius:10px;padding:9px 11px;margin-top:7px;font-size:13px;line-height:1.55;font-weight:600;white-space:normal} .grp b{display:block;font-size:14px} .grp span{display:block;opacity:.8;font-weight:400} .grp strong{display:block;font-size:16px;text-align:right} .ptotal{font-weight:900;font-size:15px;text-align:right;margin-top:8px} .ptotal.green{color:#0a6b40}
 .low{font-size:13px;font-weight:900;color:#c8101e}
 .tot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:800;word-break:keep-all} .tot b{font-size:17px;white-space:nowrap} .tot.hi b{font-size:21px;color:#c8101e} .sumf{font-size:12px;color:#8a8378;text-align:right}
+.talk{margin-top:6px;white-space:normal} .say{margin-top:5px;padding:7px 10px;border-radius:10px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere} .done{margin-top:8px;font-weight:900;font-size:14px;text-align:center;padding:9px;border-radius:10px} .talkform{display:flex;gap:6px;margin-top:8px} .talkform input{flex:1;min-width:0} .talkform button{flex:none;font-weight:800} .talknote{font-size:12px;font-weight:700}
+.say.owner{background:#e8f4ec;color:#0a5a36} .say.me{background:#f2ede3;color:#2c241a;margin-left:24px} .done{background:#0a6b40;color:#fff} .talknote{color:#c8101e} .talkform button{background:#2c241a;color:#fff;border-radius:10px;padding:0 14px}
 footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8a8378;line-height:1.7}
 </style></head><body>
 <div id="alarm" role="status" hidden></div>
@@ -180,7 +182,25 @@ function keep(text,tail,pin){
   try{await navigator.clipboard.writeText(body);share.textContent="복사했어요"}catch(e){share.textContent="복사가 안 돼요. 화면을 캡처해 주세요"}};
  return el("div",{className:"keep"},sms,share);
 }
- const showMine=(list,tail,pin)=>$("#mylist").replaceChildren(...list.map(m=>el("li",{},m.text,el("small",{textContent:m.time}),el("em",{textContent:m.reply?"↳ 점주 답글: "+m.reply:"↳ 자동 안내: "+AUTO}),keep(m.text,tail,pin))));
+// 예약 한 건의 대화: 점주·손님 메시지 목록 + 댓글 입력. 픽업완료면 입력을 닫음
+function thread(m,tail,pin){
+ const box=el("div",{className:"talk"}), who=(w,t)=>el("div",{className:"say "+(w==="손님"?"me":"owner")},t);
+ const lines=[]; String(m.log||"").split("\n").forEach(l=>{const h=l.match(/^\[(점주|손님)( [^\]]*)?\] (.*)$/);
+  if(h)lines.push({w:h[1],at:(h[2]||"").trim(),t:h[3]});else if(l&&lines.length)lines[lines.length-1].t+="\n"+l});
+ lines.forEach(x=>box.append(who(x.w,(x.w==="손님"?"🙋 나":"🧑‍💼 점주")+(x.at?" ("+x.at+")":"")+": "+x.t)));
+ if(m.reply)box.append(who("점주","🧑‍💼 점주 답글: "+m.reply));
+ else if(!m.done)box.append(who("점주",lines.length?"↳ 점주 확인 중이에요.":"↳ 자동 안내: "+AUTO));
+ if(m.done){box.append(el("div",{className:"done"},"✅ 픽업이 완료된 주문입니다."));return box}
+ if(!m.id)return box;   // 방금 접수한 글은 '확인'을 다시 누르면 댓글 입력이 열림
+ const input=el("input",{placeholder:"메시지 입력 (200자)",maxLength:200}), btn=el("button",{type:"submit",textContent:"보내기"}), note=el("div",{className:"talknote"});
+ const form=el("form",{className:"talkform"},input,btn);
+ form.onsubmit=async ev=>{ev.preventDefault();const text=input.value.trim();if(!text||btn.disabled)return;btn.disabled=true;note.textContent="보내는 중…";
+  try{const r=await call({action:"comment",tail,pin,id:m.id,text});if(!r.ok){note.textContent=r.error;btn.disabled=false;return}
+   const again=await call({action:"check",tail,pin});if(again.ok)showMine(again.mine,tail,pin)}
+  catch(e){note.textContent="보내지 못했어요. 잠시 후 다시 해주세요.";btn.disabled=false}};
+ box.append(form,note);return box;
+}
+ const showMine=(list,tail,pin)=>$("#mylist").replaceChildren(...list.map(m=>el("li",{},m.text,el("small",{textContent:m.time}),thread(m,tail,pin),keep(m.text,tail,pin))));
  $("#order").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("#said").textContent=t;
   const q={action:"write",tail:$("#who").value,pin:$("#pin").value,text:$("#msg").value};
   if(!Object.keys(cart).length&&!mine.length&&!$("#memo").value.trim())return say("상품을 담거나 요청 메모를 적어 주세요.");
