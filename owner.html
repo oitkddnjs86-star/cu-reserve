@@ -1,0 +1,84 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>점주 답글</title><style>
+*{box-sizing:border-box;margin:0;padding:0} [hidden]{display:none!important}
+body{font-family:system-ui,"Apple SD Gothic Neo",sans-serif;background:#f7f4ee;color:#222;padding:0 12px 40px;max-width:640px;margin:0 auto}
+h1{font-size:19px;margin:16px 0 10px}
+input,textarea,button{font:inherit;font-size:15px;border:1px solid #cfc7b8;border-radius:10px;padding:10px;background:#fff;color:#222}
+button{cursor:pointer;font-weight:800} button.main{background:#2c241a;color:#fff;border-color:#2c241a} button.on{background:#c8101e;color:#fff;border-color:#c8101e} button:disabled{opacity:.5}
+textarea{width:100%;height:70px} #login input[type=password]{width:100%;margin-bottom:8px} #login label{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:10px} #login label input{width:18px;height:18px}
+#top{position:sticky;top:0;background:#f7f4ee;padding:8px 0;z-index:2;display:flex;gap:6px;flex-wrap:wrap}
+#msg,#lmsg{font-size:13px;font-weight:800;color:#c8101e;margin:8px 0;min-height:18px}
+.card{background:#fff;border:1px solid #e8e1d5;border-radius:14px;padding:12px;margin-top:10px} .card.todo{border:2px solid #c8101e}
+.head{display:flex;justify-content:space-between;gap:8px;font-weight:900} .head small{font-weight:500;color:#8a8378}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 inherit;background:#f7f4ee;border-radius:8px;padding:8px;margin:8px 0}
+.say{font-size:13px;line-height:1.5;padding:7px 10px;border-radius:10px;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere;background:#e8f4ec} .say.me{background:#f2ede3;margin-left:24px} .say.now{border:1px solid #0a6b40}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px} .row button{flex:1;font-size:13px;padding:8px 6px;white-space:nowrap}
+.quick button{flex:none;font-weight:600}
+.note{font-size:12px;color:#8a8378;line-height:1.6;margin-top:10px}
+</style></head><body>
+<h1>CU 청주우미린중앙점 · 점주 답글</h1>
+<form id="login"><input id="key" type="password" placeholder="점주 비밀번호" autocomplete="current-password" aria-label="점주 비밀번호">
+<label><input type="checkbox" id="keep"> 이 휴대폰에 기억하기 (본인 휴대폰에서만)</label>
+<button class="main" style="width:100%">열기</button><div id="lmsg" role="status"></div>
+<p class="note">손님 정보가 보이는 화면입니다. 주소와 비밀번호를 다른 사람에게 알려주지 마세요.</p></form>
+<main id="app" hidden>
+<div id="top"><button data-f="todo" class="on">처리 필요</button><button data-f="open">진행중</button><button data-f="done">픽업완료</button><button id="reload">새로고침</button><button id="out">잠그기</button></div>
+<div id="msg" role="status"></div><div id="list"></div>
+</main>
+<script>
+const BOARD="https://script.google.com/macros/s/AKfycbxvOSFTurdEuSJzR2zA-sOKeQQn_tym5YGnNa0NSF-FdqtLbSe4FxVeITumfs8kkWYz2g/exec";
+const STATES=["예약완료","상품준비중","픽업대기","픽업완료"];
+const QUICK=[["접수 확인","예약 확인했습니다. 준비되면 알려드릴게요."],["준비 완료","상품이 준비됐어요. 매장에서 찾아가 주세요."],["품절","죄송합니다. 해당 상품은 품절이에요."]];
+const $=s=>document.querySelector(s);
+const el=(t,p={},...c)=>{const n=Object.assign(document.createElement(t),p);n.append(...c);return n};
+let KEY="",LIST=[],filter="todo",drafts={},busy=false;
+try{KEY=localStorage.getItem("owner-key")||"";$("#keep").checked=!!KEY}catch(e){}
+const call=async body=>(await fetch(BOARD,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"admin",key:KEY,...body})})).json();
+function lock(text){$("#app").hidden=true;$("#login").hidden=false;$("#lmsg").textContent=text||"";LIST=[];$("#list").replaceChildren()}
+async function load(){
+ try{const r=await call({cmd:"list"});
+  if(!r.ok)return lock(r.error);
+  if(!r.list)return lock("게시판 스크립트가 아직 새 버전이 아니에요.");
+  LIST=r.list;$("#login").hidden=true;$("#app").hidden=false;$("#lmsg").textContent="";
+  try{$("#keep").checked?localStorage.setItem("owner-key",KEY):localStorage.removeItem("owner-key")}catch(e){}
+  draw()}
+ catch(e){($("#app").hidden?$("#lmsg"):$("#msg")).textContent="불러오지 못했어요. 잠시 후 다시 해주세요."}
+}
+async function act(body,done){
+ if(busy)return;busy=true;$("#msg").textContent="처리 중…";
+ try{const r=await call(body);if(!r.ok){$("#msg").textContent=r.error}else{if(body.cmd==="reply")delete drafts[body.id];await load();$("#msg").textContent=done}}
+ catch(e){$("#msg").textContent="처리하지 못했어요. 새로고침 후 확인해 주세요."}
+ busy=false;
+}
+function thread(m){
+ const out=[];let last=null;
+ for(const l of String(m.log||"").split("\n")){const h=l.match(/^\[(점주|손님)( [^\]]*)?\] (.*)$/);
+  if(h){last=el("div",{className:"say"+(h[1]==="손님"?" me":"")},(h[1]==="손님"?"🙋 손님":"🧑‍💼 나")+(h[2]?" ("+h[2].trim()+")":"")+": "+h[3]);out.push(last)}else if(l&&last)last.append("\n"+l)}
+ if(m.reply)out.push(el("div",{className:"say now"},"🧑‍💼 지금 답글: "+m.reply));
+ return out;
+}
+function card(m){
+ const t=el("textarea",{placeholder:"손님에게 보낼 답글",maxLength:300,value:drafts[m.id]||""});t.oninput=()=>drafts[m.id]=t.value;
+ return el("div",{className:"card"+(m.todo?" todo":"")},
+  el("div",{className:"head"},el("span",{textContent:"뒷자리 "+m.tail+" · "+m.state}),el("small",{textContent:m.time})),
+  el("pre",{textContent:m.text}),...thread(m),
+  el("div",{className:"row quick"},...QUICK.map(([n,v])=>el("button",{type:"button",textContent:n,onclick:()=>{t.value=v;drafts[m.id]=v}}))),
+  el("div",{className:"row"},t),
+  el("div",{className:"row"},el("button",{className:"main",textContent:"답글 보내기",onclick:()=>{if(t.value.trim())act({cmd:"reply",id:m.id,text:t.value.trim()},"답글을 보냈어요.")}})),
+  el("div",{className:"row"},...STATES.map(s=>el("button",{textContent:s,className:s===m.state?"on":"",onclick:()=>{if(s===m.state)return;if(s==="픽업완료"&&!confirm("픽업완료로 바꾸면 손님이 더 이상 메시지를 달 수 없어요. 바꿀까요?"))return;act({cmd:"state",id:m.id,state:s},"상태를 '"+s+"'(으)로 바꿨어요.")}}))),
+  el("div",{className:"row"},el("button",{textContent:"목록에서 숨기기",onclick:()=>{if(confirm("이 접수를 손님 화면과 목록에서 숨길까요? (시트에는 남아요)"))act({cmd:"hide",id:m.id},"숨겼어요.")}})));
+}
+function draw(){
+ const pick={todo:m=>m.todo,open:m=>m.state!=="픽업완료",done:m=>m.state==="픽업완료"};
+ const rows=LIST.filter(pick[filter]);
+ $("#list").replaceChildren(...rows.map(card));if(!rows.length)$("#list").append(el("p",{className:"note",textContent:filter==="todo"?"처리할 접수가 없어요 👍":"해당하는 접수가 없어요."}));
+ const n=LIST.filter(m=>m.todo).length;document.title=(n?"("+n+") ":"")+"점주 답글";$('[data-f="todo"]').textContent="처리 필요"+(n?" "+n:"");
+}
+$("#login").onsubmit=ev=>{ev.preventDefault();KEY=$("#key").value||KEY;$("#key").value="";if(!KEY)return;$("#lmsg").textContent="확인하는 중…";load()};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));draw()});
+$("#reload").onclick=()=>{$("#msg").textContent="";load()};
+$("#out").onclick=()=>{KEY="";drafts={};try{localStorage.removeItem("owner-key")}catch(e){}$("#keep").checked=false;lock("잠갔어요.")};
+// 1분마다 새로고침 (답글을 쓰는 중이면 건너뜀)
+setInterval(()=>{if(!$("#app").hidden&&!document.hidden&&!busy&&document.activeElement.tagName!=="TEXTAREA")load()},60000);
+if(KEY)load();
+</script></body></html>
