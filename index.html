@@ -53,11 +53,21 @@ textarea,input{font:inherit;width:100%;border:1px solid #cfc7b8;border-radius:10
 #tickwrap{cursor:pointer;display:flex;align-items:center;gap:6px} #tickwrap #ticker{flex:1;min-width:0} .mine{flex:none;font-size:12px;font-weight:900;border:1px solid currentColor;border-radius:30px;padding:4px 9px;margin-left:8px;white-space:nowrap} .gbtns{display:flex;gap:8px;margin-top:10px} .gbtns button{flex:1;padding:12px;font-weight:900;border-radius:10px} #gmsg{font-size:12px;line-height:1.5;margin-top:8px}
 .gbtns button{border:0} .gbtns .gok{background:#c8101e;color:#fff} #gatedlg input{margin-top:8px}
 footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8a8378;line-height:1.7}
+#list,#vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;grid-auto-flow:row dense} #list>:not(.theme),#vlist>:not(.theme){grid-column:1/-1}
+.theme{display:flex;width:100%;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;text-align:left;margin-top:10px;padding:14px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#a3182c,#0f3b27)}
+.theme .pics{display:flex;gap:6px} .theme .t{flex:1;min-width:0;word-break:keep-all} .theme b{display:block;font-size:18px;color:#ffe08a} .theme small{display:block;font-size:12px;font-weight:700;margin-top:3px}
+.theme img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;padding:3px} .theme.shut{filter:grayscale(1);opacity:.6} .tbody{margin-top:8px}
+.vgo{display:block;text-align:center;background:#c8101e;color:#fff;font-weight:900;font-size:15px;padding:13px;border-radius:12px;text-decoration:none;margin:8px 0 12px}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <div id="alarm" role="status" hidden></div>
 <div id="topbar"><div id="tickwrap" role="button" tabindex="0" aria-label="내 예약 확인 열기"><span class="mine">📋 내 예약</span><div id="ticker" aria-label="접수 현황" hidden></div></div><a id="swap" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 19+ ›</a></div>
-<header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 접수 → 답글 확인</p><a class="jump" href="#video">🎬 신상 영상 보고 주문하기</a> <a class="jump" id="bjump" href="#board" hidden>📋 내 예약 확인</a></header>
+<header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 접수 → 답글 확인</p><a class="jump" id="bjump" href="#board" hidden>📋 내 예약 확인</a></header>
 <main>
+<section id="video"><h2>🎬 CU 신상 영상</h2><div class="desc">11월 4~5주차 CU 신상 · 미미의 미미(美味) · CU 공식 유튜브(씨유튜브)</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/LzTiufiXorg?rel=0&playsinline=1" title="11월 4~5주차 CU 신상 · 미미의 미미(美味)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="more"><a href="https://youtu.be/LzTiufiXorg" target="_blank" rel="noopener">유튜브에서 열기</a> · <a href="https://www.youtube.com/playlist?list=PLcs09YuSz9w0" target="_blank" rel="noopener">지난 회차 모아보기</a></p>
+<a class="vgo" id="vgo" href="#vsec">🎬 영상 속 상품 예약하기</a>
+</section>
 <details><summary>📌 예약 방법 (눌러서 펼쳐 보기)</summary><ol>
 <li>원하는 상품의 <b>담기</b>를 누릅니다. 목록에 없는 상품은 <b>직접 적기</b>에 써서 담아 주세요.</li>
 <li>아래 <b>예약 접수</b>를 눌러 <b>전화번호 뒷자리 4자리와 확인번호</b>를 적고 <b>접수하기</b>를 누릅니다.</li>
@@ -73,10 +83,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <form id="bw" class="box"><div class="two"><input id="bt" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="bp" type="password" placeholder="확인번호" maxlength="8" inputmode="numeric" autocomplete="off" aria-label="확인번호"></div>
 <div class="two"><button class="go">내 예약·답글 확인</button></div><div id="bs" role="status"></div></form>
 <ul id="mylist" class="posts"></ul></section>
-<section id="video"><h2>🎬 CU 신상 영상</h2><div class="desc">11월 4~5주차 CU 신상 · 미미의 미미(美味) · CU 공식 유튜브(씨유튜브)</div>
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/LzTiufiXorg?rel=0&playsinline=1" title="11월 4~5주차 CU 신상 · 미미의 미미(美味)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="more"><a href="https://youtu.be/LzTiufiXorg" target="_blank" rel="noopener">유튜브에서 열기</a> · <a href="https://www.youtube.com/playlist?list=PLcs09YuSz9w0" target="_blank" rel="noopener">지난 회차 모아보기</a></p>
-<div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section></main>
+<section id="vsec"><h2>🎬 영상 속 상품 예약</h2><div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section></main>
 <footer>가격·수량은 본부와 매장 재고 상황에 따라 달라질 수 있습니다. 한정 상품은 문의 순서와 확보 상황에 따라 예약이 어려울 수 있습니다.<br>문의는 카카오 오픈톡과 이 예약 페이지의 요청 메모로만 받아요. 전화·문자 문의는 받지 않아요.</footer>
 <div id="bar"><span id="sum">담은 상품이 없어요</span><button id="open">예약 접수</button></div>
 <dialog id="sheet"><h3>예약 접수</h3><form id="order">
@@ -127,9 +134,16 @@ function money(){
  const groups=best(units,caps);
  return {sel,total,groups,info,pay:groups.reduce((a,g)=>a+g.pay,0)};
 }
+const opened=new Set();
+$("#vgo").onclick=()=>{DATA.filter(g=>g.name.startsWith("영상 속")).forEach(g=>opened.add(g.name));draw()};
 function draw(){
  const part=v=>DATA.filter(g=>g.name.startsWith("영상 속")===v).flatMap(g=>{const closed=Date.now()>Date.parse(g.until), max=g.name.includes("케익")?1:20;
-  return [el("h2",{textContent:g.name}),el("div",{className:"when",textContent:closed?"예약 마감":g.when}),el("div",{className:"desc",textContent:g.desc}),el("div",{className:"eta",textContent:"📦 예상 입고: "+g.eta}),
+  const on=opened.has(g.name), picked=g.items.reduce((a,i)=>a+(cart[i.code]||0),0);
+  const banner=el("button",{type:"button",className:"theme"+(closed?" shut":""),ariaExpanded:String(on),onclick:()=>{on?opened.delete(g.name):opened.add(g.name);draw()}},
+   el("span",{className:"t"},el("b",{textContent:g.name}),el("small",{textContent:(closed?"예약 마감":g.when)+" · "+g.items.length+"종"+(picked?" · 담은 "+picked+"개":"")}),el("small",{textContent:on?"▲ 접기":closed?"▼ 상품 보기":"▼ 눌러서 예약하기"})),
+   el("span",{className:"pics"},...g.items.filter(i=>i.img).slice(0,2).map(i=>el("img",{src:i.img,alt:"",loading:"lazy"}))));
+  if(!on)return [banner];
+  return [banner,el("div",{className:"when",textContent:closed?"예약 마감":g.when}),el("div",{className:"desc",textContent:g.desc}),el("div",{className:"eta",textContent:"📦 예상 입고: "+g.eta}),
    el("div",{className:"grid"},...g.items.map(i=>{
     const pic=i.img?el("img",{src:i.img,alt:i.name,loading:"lazy",onclick:()=>{$("#zoom img").src=i.img;$("#zoom img").alt=i.name;show($("#zoom"))}}):el("div",{className:"noimg",textContent:"사진 준비중"});
     const pr=el("div",{className:"pr"}); if(i.normal>i.price)pr.append(el("s",{textContent:won(i.normal)})); pr.append(won(i.price));
