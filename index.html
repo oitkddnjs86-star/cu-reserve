@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CU 청주우미린중앙점 예약상품</title>
 <meta property="og:type" content="website"><meta property="og:title" content="📢 [예약] CU 청주우미린중앙점 12월 예약상품">
-<meta property="og:description" content="크리스마스 케익 · 과일 · 수육 · 담기 → 예약 접수 → 답글 확인">
+<meta property="og:description" content="과일 · 수육 · 보름장 · 담기 → 예약 접수 → 답글 확인">
 <meta property="og:image" content="https://oitkddnjs86-star.github.io/cu-reserve/img/og.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -138,7 +138,7 @@ function money(){
 const opened=new Set();
 $("#vgo").onclick=()=>{DATA.filter(g=>g.name.startsWith("영상 속")).forEach(g=>opened.add(g.name));draw()};
 function draw(){
- const part=v=>DATA.filter(g=>g.name.startsWith("영상 속")===v).flatMap(g=>{const closed=Date.now()>Date.parse(g.until), max=g.name.includes("케익")?1:20;
+ const part=v=>DATA.filter(g=>g.name.startsWith("영상 속")===v&&Date.now()<=Date.parse(g.until)).flatMap(g=>{const closed=Date.now()>Date.parse(g.until), max=g.name.includes("케익")?1:20;
   const on=opened.has(g.name), picked=g.items.reduce((a,i)=>a+(cart[i.code]||0),0);
   const banner=el("button",{type:"button",className:"theme"+(closed?" shut":""),ariaExpanded:String(on),onclick:()=>{on?opened.delete(g.name):opened.add(g.name);draw()}},
    g.poster?el("img",{src:g.poster,alt:g.name}):el("b",{textContent:g.name}),
@@ -157,6 +157,7 @@ function draw(){
       :el("button",{className:"add",textContent:closed?"마감":"담기",disabled:closed,onclick:()=>set(i.code,1,max)}));
     return el("div",{className:"card"},pic,info)}))]});
  $("#list").replaceChildren(...part(false)); $("#vlist").replaceChildren(...part(true));
+ $("#vgo").hidden=!$("#vlist").children.length;
  const sel=ALL.filter(i=>cart[i.code]);
  $("#mine").replaceChildren(...mine.map((m,k)=>el("li",{},el("span",{textContent:`${m.name} ${m.qty}개`}),el("button",{type:"button",textContent:"빼기",ariaLabel:m.name+" 빼기",onclick:()=>{mine.splice(k,1);save();draw()}}))));
  const $m=money();
