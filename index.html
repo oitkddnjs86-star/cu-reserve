@@ -57,6 +57,13 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 .theme{display:flex;flex-direction:column;width:100%;margin-top:10px;padding:0;overflow:hidden;border-radius:16px;background:#fff;border:2px solid #e8e1d5;color:#1d1a16} .theme[aria-expanded="true"]{border-color:#c8101e}
 .theme img{width:100%;aspect-ratio:4/5;display:block} .theme .t{padding:7px 4px;word-break:keep-all} .theme small{display:block;font-size:12px;font-weight:800} .theme.shut{filter:grayscale(1);opacity:.6}
 .vgo{display:block;text-align:center;background:#c8101e;color:#fff;font-weight:900;font-size:15px;padding:13px;border-radius:12px;text-decoration:none;margin:8px 0 12px}
+#bar{justify-content:center;gap:7px;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+#bar button,#bar a{border:1px solid #ddd5c7;border-radius:30px;background:#fff;color:#222;font:inherit;font-size:14px;font-weight:800;padding:11px 14px;text-decoration:none;white-space:nowrap;flex:none}
+#bar #open{background:#c8101e;border-color:#c8101e;color:#fff;font-size:14px;padding:11px 16px}
+#sheet{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0;padding:16px 14px 40px;overflow:auto} #sheet .in{max-width:520px;margin:0 auto}
+#sheet .top{display:flex;justify-content:space-between;align-items:center} #sheet .top button{flex:none;width:auto}
+.line{display:flex;gap:8px;align-items:center;border-bottom:1px solid #e6dfd2;padding:10px 0} .line>div{flex:1;min-width:0;font-size:14px;line-height:1.55}
+.qb{flex:none;width:auto;min-width:36px;height:36px;margin:0;padding:0 10px;border:0;border-radius:9px;background:#efe8dc;color:#222;font:inherit;font-weight:800}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <div id="alarm" role="status" hidden></div>
 <div id="topbar"><div id="tickwrap" role="button" tabindex="0" aria-label="내 예약 확인 열기"><span class="mine">📋 내 예약</span><div id="ticker" aria-label="접수 현황" hidden></div></div><a id="swap" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 19+ ›</a></div>
@@ -71,7 +78,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <script>if(Date.now()>Date.parse("2027-01-01T00:00:00+09:00"))document.getElementById("gift").remove()</script>
 <details><summary>📌 예약 방법 (눌러서 펼쳐 보기)</summary><ol>
 <li>원하는 상품의 <b>담기</b>를 누릅니다. 목록에 없는 상품은 <b>직접 적기</b>에 써서 담아 주세요.</li>
-<li>아래 <b>예약 접수</b>를 눌러 <b>전화번호 뒷자리 4자리와 확인번호</b>를 적고 <b>접수하기</b>를 누릅니다.</li>
+<li>아래 <b>예약 담기</b>를 눌러 <b>전화번호 뒷자리 4자리와 확인번호</b>를 적고 <b>접수하기</b>를 누릅니다.</li>
 <li>접수하면 <b>뒷자리 4자리 · 첫 상품명 외 몇 개 · 진행상태</b>가 접수 목록에 보여요. 상세 내용과 대화는 점주와 본인만 봅니다. <b>내 예약 확인</b>에서 같은 번호를 넣고 답글을 확인해 주세요. <b>답글을 받아야 예약이 확정됩니다.</b></li>
 <li><b>모든 예약 마감은 오전 9시까지</b>입니다.</li>
 <li>받는 날은 상품별 <b>📦 예상 입고</b>를 확인해 주세요. 입고 상황에 따라 달라질 수 있고, 확정 답글로 다시 알려드려요.</li>
@@ -80,23 +87,25 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <div id="list"></div>
 <h2>다른 상품 예약 (직접 적기)</h2><div class="when">모든 예약 마감은 오전 9시까지</div><div class="desc">📦 예상 입고: 확인 후 답글로 안내<br>목록에 없는 매장 판매 상품을 적어 주세요. 발주 가능 여부와 가격은 확인 후 알려드려요. 담배·주류는 받지 않습니다.</div>
 <form id="custom"><input id="cname" placeholder="상품명 (예: 서울우유 1L)" maxlength="40" aria-label="상품명"><input id="cqty" type="number" min="1" max="99" value="1" aria-label="수량"><button>담기</button></form><ul id="mine"></ul>
-<section id="board" hidden><h2>📋 내 예약 확인</h2><div class="desc">접수할 때 넣은 번호로 내 예약과 점주 답글을 봅니다.</div>
-<form id="bw" class="box"><div class="two"><input id="bt" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="bp" type="password" placeholder="확인번호" maxlength="8" inputmode="numeric" autocomplete="off" aria-label="확인번호"></div>
-<div class="two"><button class="go">내 예약·답글 확인</button></div><div id="bs" role="status"></div></form>
-<ul id="mylist" class="posts"></ul></section>
 <section id="vsec"><h2>🎬 영상 속 상품 예약</h2><div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section></main>
 <footer>가격·수량은 본부와 매장 재고 상황에 따라 달라질 수 있습니다. 한정 상품은 문의 순서와 확보 상황에 따라 예약이 어려울 수 있습니다.<br>문의는 카카오 오픈톡과 이 예약 페이지의 요청 메모로만 받아요. 전화·문자 문의는 받지 않아요.</footer>
-<div id="bar"><span id="sum">담은 상품이 없어요</span><button id="open">예약 접수</button></div>
-<dialog id="sheet"><h3>예약 접수</h3><form id="order">
-<div class="two"><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="pin" type="password" placeholder="확인번호 4~8자리" maxlength="8" inputmode="numeric" autocomplete="new-password" aria-label="확인번호"></div>
-<input id="memo" placeholder="요청 메모 (선택 · 문의만 적어도 됩니다)" maxlength="100" aria-label="요청 메모" style="margin-top:6px">
+<div id="bar"><button type="button" id="open">예약 담기 0</button><button type="button" id="openMine">내 예약</button><a href="https://open.kakao.com/o/ptqZlQwi" target="_blank" rel="noopener">오픈톡</a><button type="button" id="share">공유</button></div>
+<dialog id="sheet"><div class="in"><div class="top"><h3>예약 담기</h3><button type="button" class="x" id="close">닫기</button></div>
 <div id="cartbox"></div>
 <div id="paybox"></div>
+<form id="order" style="margin-top:12px">
+<div class="two"><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="pin" type="password" placeholder="확인번호 4~8자리" maxlength="8" inputmode="numeric" autocomplete="new-password" aria-label="확인번호"></div>
+<input id="memo" placeholder="요청 메모 (선택 · 문의만 적어도 됩니다)" maxlength="100" aria-label="요청 메모" style="margin-top:6px">
 <textarea id="msg" readonly aria-label="접수 내용" style="margin-top:6px"></textarea>
 <p id="said" role="status">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
 <div id="after"></div>
 <p class="pub">접수하면 <b>뒷자리 4자리 · 첫 상품명 외 몇 개 · 진행상태</b>가 접수 목록에 보여요. 상세 내용과 대화는 점주와 본인만 봅니다.</p>
-<div class="row"><button class="go" id="submit">접수하기</button><button type="button" class="x" id="close">닫기</button></div></form></dialog>
+<div class="row"><button class="go" id="submit">접수하기</button><button type="button" class="x" id="clear">모두 비우기</button></div></form>
+<section id="board" hidden><h2>📋 내 예약 확인</h2><div class="desc">접수할 때 넣은 번호로 내 예약과 점주 답글을 봅니다.</div>
+<form id="bw" class="box"><div class="two"><input id="bt" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="bp" type="password" placeholder="확인번호" maxlength="8" inputmode="numeric" autocomplete="off" aria-label="확인번호"></div>
+<div class="two"><button class="go">내 예약·답글 확인</button></div><div id="bs" role="status"></div></form>
+<ul id="mylist" class="posts"></ul></section>
+</div></dialog>
 <dialog id="gatedlg"><h3>예약 확인</h3><form id="gateform">
 <input id="gtail" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리">
 <input id="gpin" type="password" placeholder="확인번호" maxlength="40" autocomplete="off" aria-label="확인번호 또는 점주 비밀번호">
@@ -162,8 +171,7 @@ function draw(){
  const sel=ALL.filter(i=>cart[i.code]);
  $("#mine").replaceChildren(...mine.map((m,k)=>el("li",{},el("span",{textContent:`${m.name} ${m.qty}개`}),el("button",{type:"button",textContent:"빼기",ariaLabel:m.name+" 빼기",onclick:()=>{mine.splice(k,1);save();draw()}}))));
  const $m=money();
- const t=[sel.length?`${sel.reduce((a,i)=>a+cart[i.code],0)}개 · ${won($m.total)} → 최저 ${won($m.pay)}`:"",mine.length?`직접 적은 상품 ${mine.length}건`:""].filter(Boolean).join(" + ");
- $("#sum").textContent=t||"담은 상품이 없어요";
+ $("#open").textContent="예약 담기 "+(sel.reduce((a,i)=>a+cart[i.code],0)+mine.reduce((a,m)=>a+m.qty,0));
 }
 function msg(){
  const sel=ALL.filter(i=>cart[i.code]);
@@ -174,15 +182,17 @@ function msg(){
  // 게시판은 300자까지: 넘치면 예상 입고 안내는 빼고 접수 (페이지에는 그대로 보임)
  if($("#msg").value.length>300&&eta.length){const all=$("#msg").value, from=all.indexOf("[예상 입고]"), memoAt=all.indexOf("메모: ",from);$("#msg").value=(all.slice(0,from)+(memoAt<0?"":all.slice(memoAt))).trim()}
 }
-// 접수 화면에서 담은 상품 수량 바꾸기·빼기
+// 접수 화면의 담은 상품 목록 (주류 페이지의 '예약 담기'와 같은 구성)
+function clearAll(){for(const k of Object.keys(cart))delete cart[k];mine.length=0;redo()}
+function redo(){save();draw();cartbox();paybox();msg()}
 function cartbox(){
- const redo=()=>{save();draw();cartbox();paybox();msg()};
- const btn=(textContent,ariaLabel,onclick)=>el("button",{type:"button",textContent,ariaLabel,onclick,style:"min-width:34px;height:34px;padding:0 8px;margin:0;flex:0 0 auto;width:auto;border:0;border-radius:9px;background:#efe8dc;color:#222;font:inherit;font-weight:800"});
- const row=(name,...c)=>el("div",{style:"display:flex;align-items:center;gap:6px;margin-top:6px"},el("span",{textContent:name,style:"flex:1;min-width:0;font-weight:700;text-align:left"}),...c);
- const rows=ALL.filter(i=>cart[i.code]).map(i=>{const n=cart[i.code], max=i.group.includes("케익")?1:20, to=v=>{v=Math.max(0,Math.min(v,max));v?cart[i.code]=v:delete cart[i.code];redo()};
-  return row(i.name,btn("−",i.name+" 수량 줄이기",()=>to(n-1)),el("b",{textContent:n+"개"}),btn("+",i.name+" 수량 늘리기",()=>to(n+1)),btn("삭제",i.name+" 삭제",()=>to(0)))});
- mine.forEach((m,k)=>rows.push(row("(직접) "+m.name+" "+m.qty+"개",btn("삭제",m.name+" 삭제",()=>{mine.splice(k,1);redo()}))));
- if(rows.length>1)rows.push(el("div",{style:"text-align:right;margin-top:6px"},btn("모두 비우기","담은 상품 모두 비우기",()=>{for(const k of Object.keys(cart))delete cart[k];mine.length=0;redo()})));
+ const sm=textContent=>el("span",{textContent,style:"display:block;color:#6b6459;font-size:12px"});
+ const btn=(textContent,ariaLabel,onclick)=>el("button",{type:"button",textContent,ariaLabel,onclick,className:"qb"});
+ const rows=ALL.filter(i=>cart[i.code]).map(i=>{const n=cart[i.code], max=i.group.includes("케익")?1:20, to=v=>{v=Math.max(0,Math.min(v,max));v?cart[i.code]=v:delete cart[i.code];redo()}, l=low(i);
+  return el("div",{className:"line"},el("div",{},el("b",{textContent:i.name}),sm((i.normal>i.price?"정상가 "+won(i.normal)+" · 행사가 ":"판매가 ")+won(i.price)),sm("최저 "+won(l.v)+" ("+l.m+") · 1개 기준"),sm("담은 금액 "+won(i.price*n))),
+   btn("−",i.name+" 빼기",()=>to(n-1)),el("span",{textContent:n}),btn("+",i.name+" 더하기",()=>to(n+1)))});
+ mine.forEach((m,k)=>rows.push(el("div",{className:"line"},el("div",{},el("b",{textContent:m.name+" "+m.qty+"개"}),sm("직접 적은 상품 · 가격은 확인 후 안내")),btn("삭제",m.name+" 삭제",()=>{mine.splice(k,1);redo()}))));
+ if(!rows.length)rows.push(el("p",{textContent:"담은 상품이 없어요.",style:"padding:18px 0"}));
  $("#cartbox").replaceChildren(...rows);
 }
 // 접수 화면의 결제 안내
@@ -194,7 +204,10 @@ function paybox(){
  if($m.groups.length>1)box.append(el("div",{className:"sumf",textContent:"= "+$m.groups.map(g=>won(g.pay)).join(" + ")}));
  box.append(row("청주페이 한 번에 결제 시 체감가",won(Math.round($m.total*0.9))));
 }
-$("#open").onclick=()=>{cartbox();paybox();msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))};
+function openSheet(){if($("#sheet").open)return;cartbox();paybox();msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))}
+function openMine(){openSheet();$("#board").scrollIntoView()}
+$("#open").onclick=openSheet; $("#openMine").onclick=openMine; $("#clear").onclick=clearAll; $("#bjump").onclick=e=>{e.preventDefault();openMine()};
+$("#share").onclick=async()=>{const url=location.href.split("#")[0];if(navigator.share){try{await navigator.share({title:document.title,url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);$("#share").textContent="복사됨"}catch(e){prompt("주소를 복사해 주세요",url)}}};
 $("#custom").onsubmit=ev=>{ev.preventDefault();const name=$("#cname").value.trim(), qty=Math.max(1,Math.min(99,parseInt($("#cqty").value)||1));if(!name)return;mine.push({name,qty});$("#cname").value="";$("#cqty").value=1;save();draw()};
 function show(d){d.showModal();history.pushState({dlg:1},"")}
 const shut=()=>history.state&&history.state.dlg?history.back():document.querySelectorAll("dialog[open]").forEach(d=>d.close());
@@ -261,7 +274,7 @@ function thread(m,tail,pin){
   if(q.text.length>300)return say("상품이 많아요. 나눠서 접수해 주세요.");
   $("#submit").disabled=true;say("접수하는 중…");
   try{const r=await call(q);if(!r.ok){say(r.error);$("#submit").disabled=false;return}
-   for(const k of Object.keys(cart))delete cart[k];mine.length=0;$("#memo").value="";save();draw();cartbox();
+   for(const k of Object.keys(cart))delete cart[k];mine.length=0;$("#memo").value="";save();draw();cartbox();paybox();
    say(AUTO+" '내 예약 확인'에서 같은 번호로 확인해 주세요.");
    $("#bt").value=q.tail;$("#bp").value=q.pin;showMine([{text:q.text,time:"방금",reply:""}],q.tail,q.pin);$("#after").replaceChildren(keep(q.text,q.tail,q.pin),el("p",{textContent:"문자앱이 열리면 본인 번호를 넣어 보내 주세요. 예약 내용과 확인 주소가 남아요."}));load()}
   catch(e){say("전송하지 못했어요. 잠시 후 다시 해주세요.");$("#submit").disabled=false}};
@@ -280,7 +293,7 @@ function thread(m,tail,pin){
     try{sessionStorage.setItem("owner-key-once",pin)}catch(e){}
     location.href="https://oitkddnjs86-star.github.io/cu-reserve/owner.html?v=2";return}catch(e){return say("연결하지 못했어요. 잠시 후 다시 해주세요.")}}
   if(tail.length!==4||!/^[0-9]{4,8}$/.test(pin))return say("전화번호 뒷자리 4자리와 확인번호(숫자 4~8자리)를 입력해 주세요.");
-  dlg.close(); $("#bt").value=tail; $("#bp").value=pin; $("#board").scrollIntoView(); $("#bw").requestSubmit()};
+  dlg.close(); $("#bt").value=tail; $("#bp").value=pin; openMine(); $("#bw").requestSubmit()};
 }
  $("#bw").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("#bs").textContent=t;
   const q={action:"check",tail:$("#bt").value,pin:$("#bp").value};
@@ -290,7 +303,7 @@ function thread(m,tail,pin){
  // 내 예약 주소(#my=…)로 들어오면 번호를 읽어 바로 조회하고, 주소창에서는 지움
  const h=location.hash.match(/^#my=([A-Za-z0-9+/]+)/);
  if(h){history.replaceState(history.state,"",location.pathname+location.search+"#check");
-  try{const [t,p]=atob(h[1]).split(".");$("#bt").value=t;$("#bp").value=p;$("#bw").requestSubmit()}catch(e){}}
- if(location.hash==="#check")setTimeout(()=>$("#board").scrollIntoView(),300);
+  try{const [t,p]=atob(h[1]).split(".");$("#bt").value=t;$("#bp").value=p;openMine();$("#bw").requestSubmit()}catch(e){}}
+ else if(location.hash==="#check")openMine();
 }
 </script></body></html>
