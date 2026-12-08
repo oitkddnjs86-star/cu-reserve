@@ -90,6 +90,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <dialog id="sheet"><h3>예약 접수</h3><form id="order">
 <div class="two"><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="pin" type="password" placeholder="확인번호 4~8자리" maxlength="8" inputmode="numeric" autocomplete="new-password" aria-label="확인번호"></div>
 <input id="memo" placeholder="요청 메모 (선택 · 문의만 적어도 됩니다)" maxlength="100" aria-label="요청 메모" style="margin-top:6px">
+<div id="cartbox"></div>
 <div id="paybox"></div>
 <textarea id="msg" readonly aria-label="접수 내용" style="margin-top:6px"></textarea>
 <p id="said" role="status">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
@@ -173,6 +174,17 @@ function msg(){
  // 게시판은 300자까지: 넘치면 예상 입고 안내는 빼고 접수 (페이지에는 그대로 보임)
  if($("#msg").value.length>300&&eta.length){const all=$("#msg").value, from=all.indexOf("[예상 입고]"), memoAt=all.indexOf("메모: ",from);$("#msg").value=(all.slice(0,from)+(memoAt<0?"":all.slice(memoAt))).trim()}
 }
+// 접수 화면에서 담은 상품 수량 바꾸기·빼기
+function cartbox(){
+ const redo=()=>{save();draw();cartbox();paybox();msg()};
+ const btn=(textContent,ariaLabel,onclick)=>el("button",{type:"button",textContent,ariaLabel,onclick,style:"min-width:34px;height:34px;padding:0 8px;margin:0;flex:0 0 auto;width:auto;border:0;border-radius:9px;background:#efe8dc;color:#222;font:inherit;font-weight:800"});
+ const row=(name,...c)=>el("div",{style:"display:flex;align-items:center;gap:6px;margin-top:6px"},el("span",{textContent:name,style:"flex:1;min-width:0;font-weight:700;text-align:left"}),...c);
+ const rows=ALL.filter(i=>cart[i.code]).map(i=>{const n=cart[i.code], max=i.group.includes("케익")?1:20, to=v=>{v=Math.max(0,Math.min(v,max));v?cart[i.code]=v:delete cart[i.code];redo()};
+  return row(i.name,btn("−",i.name+" 수량 줄이기",()=>to(n-1)),el("b",{textContent:n+"개"}),btn("+",i.name+" 수량 늘리기",()=>to(n+1)),btn("삭제",i.name+" 삭제",()=>to(0)))});
+ mine.forEach((m,k)=>rows.push(row("(직접) "+m.name+" "+m.qty+"개",btn("삭제",m.name+" 삭제",()=>{mine.splice(k,1);redo()}))));
+ if(rows.length>1)rows.push(el("div",{style:"text-align:right;margin-top:6px"},btn("모두 비우기","담은 상품 모두 비우기",()=>{for(const k of Object.keys(cart))delete cart[k];mine.length=0;redo()})));
+ $("#cartbox").replaceChildren(...rows);
+}
 // 접수 화면의 결제 안내
 function paybox(){
  const $m=money(), box=$("#paybox"); box.replaceChildren(); if(!$m.sel.length)return;
@@ -182,7 +194,7 @@ function paybox(){
  if($m.groups.length>1)box.append(el("div",{className:"sumf",textContent:"= "+$m.groups.map(g=>won(g.pay)).join(" + ")}));
  box.append(row("청주페이 한 번에 결제 시 체감가",won(Math.round($m.total*0.9))));
 }
-$("#open").onclick=()=>{paybox();msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))};
+$("#open").onclick=()=>{cartbox();paybox();msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))};
 $("#custom").onsubmit=ev=>{ev.preventDefault();const name=$("#cname").value.trim(), qty=Math.max(1,Math.min(99,parseInt($("#cqty").value)||1));if(!name)return;mine.push({name,qty});$("#cname").value="";$("#cqty").value=1;save();draw()};
 function show(d){d.showModal();history.pushState({dlg:1},"")}
 const shut=()=>history.state&&history.state.dlg?history.back():document.querySelectorAll("dialog[open]").forEach(d=>d.close());
@@ -249,7 +261,7 @@ function thread(m,tail,pin){
   if(q.text.length>300)return say("상품이 많아요. 나눠서 접수해 주세요.");
   $("#submit").disabled=true;say("접수하는 중…");
   try{const r=await call(q);if(!r.ok){say(r.error);$("#submit").disabled=false;return}
-   for(const k of Object.keys(cart))delete cart[k];mine.length=0;$("#memo").value="";save();draw();
+   for(const k of Object.keys(cart))delete cart[k];mine.length=0;$("#memo").value="";save();draw();cartbox();
    say(AUTO+" '내 예약 확인'에서 같은 번호로 확인해 주세요.");
    $("#bt").value=q.tail;$("#bp").value=q.pin;showMine([{text:q.text,time:"방금",reply:""}],q.tail,q.pin);$("#after").replaceChildren(keep(q.text,q.tail,q.pin),el("p",{textContent:"문자앱이 열리면 본인 번호를 넣어 보내 주세요. 예약 내용과 확인 주소가 남아요."}));load()}
   catch(e){say("전송하지 못했어요. 잠시 후 다시 해주세요.");$("#submit").disabled=false}};
