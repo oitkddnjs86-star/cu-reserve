@@ -69,6 +69,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 .more2{margin-top:8px;padding:8px 12px;font-size:13px} .more2 summary{font-weight:800}
 .keep{flex-wrap:wrap} .keepbtn.main{flex:1 0 100%;background:#c8101e;border-color:#c8101e;color:#fff;font-size:16px;padding:14px}
 .keepbox{border:2.5px solid #c8101e;border-radius:14px;background:#fff;padding:14px 12px;margin:10px 0;word-break:keep-all} .keepbox>b{font-size:16px} .keepbox p{font-size:13.5px;line-height:1.55;margin:6px 0 2px} .keepbox small{display:block;color:#6b6459;font-size:12px;margin-top:8px}
+#etabox{background:#fff7e0;border:2px solid #d99a00;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.55;word-break:keep-all} #etabox span{display:block;font-weight:800} #etabox small{display:block;font-size:12px;color:#6b6459;margin-top:4px}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>#hot:empty{display:none}#hot{background:linear-gradient(160deg,#c8102e,#7d0a1c);color:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(160,10,35,.3);word-break:keep-all}#hot .hrow{display:flex;gap:12px;align-items:center}#hot img{width:96px;height:96px;flex:none;object-fit:contain;background:#fff;border-radius:10px;cursor:zoom-in}#hot .tag{color:#ffd84d;font-weight:900;font-size:12px}#hot h2{color:#fff;font-size:16px;margin:2px 0}#hot .big{font-size:26px;font-weight:900;color:#ffd84d;line-height:1.2}#hot s{opacity:.75;font-size:12px;font-weight:500;color:#fff;margin-left:6px}#hot .sub{font-size:12px}#hot button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#ffd84d;color:#3d0510;font-weight:900;font-size:15px}#hot .step{display:flex;align-items:center;gap:10px;text-align:center}#hot .step button{flex:1}#hot .step b{min-width:60px;margin-top:8px}#hot p{font-size:10px;opacity:.8;margin-top:6px;text-align:center}</style>
 </head><body>
 <div id="alarm" role="status" hidden></div>
@@ -116,6 +117,7 @@ w.querySelectorAll(":scope>div[data-g]").forEach(function(d){d.hidden=!!g&&d.get
 <p id="said" role="status">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
 <div id="after"></div>
 <p class="pub">접수하면 <b>뒷자리 4자리 · 첫 상품명 외 몇 개 · 진행상태</b>가 접수 목록에 보여요. 상세 내용과 대화는 점주와 본인만 봅니다.</p>
+<div id="etabox" hidden></div>
 <div class="row"><button class="go" id="submit">접수하기</button><button type="button" class="x" id="clear">모두 비우기</button></div></form>
 <section id="board" hidden><h2>📋 내 예약 확인</h2><div class="desc">접수할 때 넣은 번호로 내 예약과 점주 답글을 봅니다.</div>
 <form id="bw" class="box"><div class="two"><input id="bt" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="bp" type="password" placeholder="확인번호" maxlength="8" inputmode="numeric" autocomplete="off" aria-label="확인번호"></div>
@@ -212,6 +214,8 @@ function msg(){
  const sel=ALL.filter(i=>cart[i.code]);
  const $m=money();
  const eta=[...new Set([...sel.map(i=>`${i.group.split(" (")[0].replace(" 주문","")}: ${i.eta}`),...(mine.length?["직접 적은 상품: 확인 후 답글로 안내"]:[])])];
+ const eb=$("#etabox"); eb.hidden=!eta.length;
+ eb.replaceChildren(el("b",{textContent:"📦 예상 입고 (접수 전에 확인해 주세요)"}),...eta.map(t=>el("span",{textContent:t})),el("small",{textContent:"확정 답글을 받아야 예약이 확정돼요. 접수 뒤 '내 예약 링크'로 답글을 꼭 확인해 주세요."}));
  $("#msg").value=["[예약]",...sel.map(i=>`· ${i.name} ${cart[i.code]}개`),...mine.map(m=>`· (직접) ${m.name} ${m.qty}개`),
   ...(sel.length?[...$m.groups.map(g=>`${g.m}${g.m==="청주페이"?" 체감":""} ${won(g.pay)}`),`일반 결제 ${won($m.total)}`,`나눠 결제 ${won($m.pay)}`,`청주페이 한번에 체감 ${won(Math.round($m.total*0.9))}`]:[]),...(eta.length?["[예상 입고]",...eta]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
  // 게시판은 300자까지: 넘치면 예상 입고 안내는 빼고 접수 (페이지에는 그대로 보임)
