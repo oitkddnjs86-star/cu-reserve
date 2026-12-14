@@ -64,18 +64,12 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 #sheet .top{display:flex;justify-content:space-between;align-items:center} #sheet .top button{flex:none;width:auto}
 .line{display:flex;gap:8px;align-items:center;border-bottom:1px solid #e6dfd2;padding:10px 0} .line>div{flex:1;min-width:0;font-size:14px;line-height:1.55}
 .qb{flex:none;width:auto;min-width:36px;height:36px;margin:0;padding:0 10px;border:0;border-radius:9px;background:#efe8dc;color:#222;font:inherit;font-weight:800}
+.dday{display:inline-block;font-style:normal;font-size:12px;font-weight:900;border-radius:20px;padding:2px 10px;margin:0 0 3px;background:#efe8dc;color:#5b5348}.dday.soon{background:#c8101e;color:#fff}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <div id="alarm" role="status" hidden></div>
 <div id="topbar"><div id="tickwrap" role="button" tabindex="0" aria-label="내 예약 확인 열기"><span class="mine">📋 내 예약</span><div id="ticker" aria-label="접수 현황" hidden></div></div><a id="swap" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 19+ ›</a></div>
 <header><span>CU 청주우미린중앙점</span><h1>12월 예약상품</h1><p>담기 → 예약 접수 → 답글 확인</p><a class="jump" id="bjump" href="#board" hidden>📋 내 예약 확인</a></header>
 <main>
-<section id="video"><h2>🎬 CU 신상 영상</h2><div class="desc">11월 4~5주차 CU 신상 · 미미의 미미(美味) · CU 공식 유튜브(씨유튜브)</div>
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/LzTiufiXorg?rel=0&playsinline=1" title="11월 4~5주차 CU 신상 · 미미의 미미(美味)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="more"><a href="https://youtu.be/LzTiufiXorg" target="_blank" rel="noopener">유튜브에서 열기</a> · <a href="https://www.youtube.com/playlist?list=PLcs09YuSz9w0" target="_blank" rel="noopener">지난 회차 모아보기</a></p>
-<a class="vgo" id="vgo" href="#vsec">🎬 영상 속 상품 예약하기</a>
-</section>
-<section id="gift"><h2>🍩 12월 구매인증 증정행사</h2><div class="desc">1만원 이상 구매 후 오픈톡 인증 · 12월 한정, 증정품 소진 시 조기 종료 · 담배·주류·종량제봉투·상품권·택배 금액 제외</div><img src="img/event_gift.jpg" alt="1만원마다 도넛 1개, 5만원 이상은 도넛 대신 호빵 1봉지(4개) 선택 가능" style="width:100%;display:block;border-radius:16px;margin-bottom:12px;cursor:zoom-in" onclick="$('#zoom img').src=this.src;$('#zoom img').alt=this.alt;show($('#zoom'))"></section>
-<script>if(Date.now()>Date.parse("2027-01-01T00:00:00+09:00"))document.getElementById("gift").remove()</script>
 <details><summary>📌 예약 방법 (눌러서 펼쳐 보기)</summary><ol>
 <li>원하는 상품의 <b>담기</b>를 누릅니다. 목록에 없는 상품은 <b>직접 적기</b>에 써서 담아 주세요.</li>
 <li>아래 <b>예약 담기</b>를 눌러 <b>전화번호 뒷자리 4자리와 확인번호</b>를 적고 <b>접수하기</b>를 누릅니다.</li>
@@ -87,7 +81,15 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <div id="list"></div>
 <h2>다른 상품 예약 (직접 적기)</h2><div class="when">모든 예약 마감은 오전 9시까지</div><div class="desc">📦 예상 입고: 확인 후 답글로 안내<br>목록에 없는 매장 판매 상품을 적어 주세요. 발주 가능 여부와 가격은 확인 후 알려드려요. 담배·주류는 받지 않습니다.</div>
 <form id="custom"><input id="cname" placeholder="상품명 (예: 서울우유 1L)" maxlength="40" aria-label="상품명"><input id="cqty" type="number" min="1" max="99" value="1" aria-label="수량"><button>담기</button></form><ul id="mine"></ul>
-<section id="vsec"><h2>🎬 영상 속 상품 예약</h2><div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section></main>
+<section id="vsec"><h2>🎬 영상 속 상품 예약</h2><div class="desc">영상 속 상품은 점포에 아직 없을 수 있어요. 아래에서 담아 예약 접수해 주세요. (영상 속 와인은 주류라 이 페이지에서 받지 않아요)</div><div id="vlist"></div></section>
+<section id="gift"><h2>🍩 12월 구매인증 증정행사</h2><div class="desc">1만원 이상 구매 후 오픈톡 인증 · 12월 한정, 증정품 소진 시 조기 종료 · 담배·주류·종량제봉투·상품권·택배 금액 제외</div><img src="img/event_gift.jpg" alt="1만원마다 도넛 1개, 5만원 이상은 도넛 대신 호빵 1봉지(4개) 선택 가능" style="width:100%;display:block;border-radius:16px;margin-bottom:12px;cursor:zoom-in" onclick="$('#zoom img').src=this.src;$('#zoom img').alt=this.alt;show($('#zoom'))"></section>
+<script>if(Date.now()>Date.parse("2027-01-01T00:00:00+09:00"))document.getElementById("gift").remove()</script>
+<section id="video"><h2>🎬 CU 신상 영상</h2><div class="desc">11월 4~5주차 CU 신상 · 미미의 미미(美味) · CU 공식 유튜브(씨유튜브)</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/LzTiufiXorg?rel=0&playsinline=1" title="11월 4~5주차 CU 신상 · 미미의 미미(美味)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="more"><a href="https://youtu.be/LzTiufiXorg" target="_blank" rel="noopener">유튜브에서 열기</a> · <a href="https://www.youtube.com/playlist?list=PLcs09YuSz9w0" target="_blank" rel="noopener">지난 회차 모아보기</a></p>
+<a class="vgo" id="vgo" href="#vsec">🎬 영상 속 상품 예약하기</a>
+</section>
+</main>
 <footer>가격·수량은 본부와 매장 재고 상황에 따라 달라질 수 있습니다. 한정 상품은 문의 순서와 확보 상황에 따라 예약이 어려울 수 있습니다.<br>문의는 카카오 오픈톡과 이 예약 페이지의 요청 메모로만 받아요. 전화·문자 문의는 받지 않아요.</footer>
 <div id="bar"><button type="button" id="open">예약 담기 0</button><button type="button" id="openMine">내 예약</button><a href="https://open.kakao.com/o/ptqZlQwi" target="_blank" rel="noopener">오픈톡</a><button type="button" id="share">공유</button></div>
 <dialog id="sheet"><div class="in"><div class="top"><h3>예약 담기</h3><button type="button" class="x" id="close">닫기</button></div>
@@ -147,13 +149,17 @@ function money(){
 }
 const opened=new Set();
 $("#vgo").onclick=()=>{DATA.filter(g=>g.name.startsWith("영상 속")).forEach(g=>opened.add(g.name));draw()};
+function dday(u){
+ const day=t=>Math.floor((t+9*3600e3)/864e5), n=day(Date.parse(u))-day(Date.now());
+ return el("em",{className:"dday"+(n<=4?" soon":""),textContent:n<=0?"오늘 오전 마감":n===1?"내일 오전 마감":"D-"+n});
+}
 function draw(){
  const vlive=DATA.some(g=>g.name.startsWith("영상 속")&&Date.now()<=Date.parse(g.until)); $("#vsec").style.display=$("#vgo").style.display=vlive?"":"none";
- const part=v=>DATA.filter(g=>g.name.startsWith("영상 속")===v&&Date.now()<=Date.parse(g.until)).flatMap(g=>{const closed=Date.now()>Date.parse(g.until), max=g.name.includes("케익")?1:20;
+ const part=v=>DATA.filter(g=>g.name.startsWith("영상 속")===v&&Date.now()<=Date.parse(g.until)).sort((a,b)=>Date.parse(a.until)-Date.parse(b.until)).flatMap(g=>{const closed=Date.now()>Date.parse(g.until), max=g.name.includes("케익")?1:20;
   const on=opened.has(g.name), picked=g.items.reduce((a,i)=>a+(cart[i.code]||0),0);
   const banner=el("button",{type:"button",className:"theme"+(closed?" shut":""),ariaExpanded:String(on),onclick:()=>{on?opened.delete(g.name):opened.add(g.name);draw()}},
    g.poster?el("img",{src:g.poster,alt:g.name}):el("b",{textContent:g.name}),
-   el("span",{className:"t"},el("small",{textContent:(closed?"예약 마감":g.when)+(picked?" · 담은 "+picked+"개":"")}),el("small",{textContent:g.items.length+"종 · "+(on?"▲ 접기":closed?"▼ 상품 보기":"▼ 눌러서 예약")})));
+   el("span",{className:"t"},...(closed?[]:[dday(g.until)]),el("small",{textContent:(closed?"예약 마감":g.when)+(picked?" · 담은 "+picked+"개":"")}),el("small",{textContent:g.items.length+"종 · "+(on?"▲ 접기":closed?"▼ 상품 보기":"▼ 눌러서 예약")})));
   if(!on)return [banner];
   return [banner,el("div",{className:"when",textContent:closed?"예약 마감":g.when}),el("div",{className:"desc",textContent:g.desc}),el("div",{className:"eta",textContent:"📦 예상 입고: "+g.eta}),
    ...(g.promo?[el("img",{src:g.promo,alt:g.name+" 안내 홍보물",loading:"lazy",style:"width:100%;display:block;border-radius:16px;margin-bottom:10px;cursor:zoom-in",onclick:()=>{$("#zoom img").src=g.promo;$("#zoom img").alt=g.name;show($("#zoom"))}})]:[]),
