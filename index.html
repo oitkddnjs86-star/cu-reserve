@@ -67,6 +67,8 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 .dday{display:inline-block;font-style:normal;font-size:12px;font-weight:900;border-radius:20px;padding:2px 10px;margin:0 0 3px;background:#efe8dc;color:#5b5348}.dday.soon{background:#c8101e;color:#fff}
 #ask{background:#fff;border:1.5px solid #2c241a;border-radius:14px;padding:11px 12px;margin-bottom:10px} #ask h2{font-size:15px;margin:0 0 8px} #ask input{background:#faf7f1} #ask .desc{font-size:12px;margin:7px 0 0}
 .more2{margin-top:8px;padding:8px 12px;font-size:13px} .more2 summary{font-weight:800}
+.keep{flex-wrap:wrap} .keepbtn.main{flex:1 0 100%;background:#c8101e;border-color:#c8101e;color:#fff;font-size:16px;padding:14px}
+.keepbox{border:2.5px solid #c8101e;border-radius:14px;background:#fff;padding:14px 12px;margin:10px 0;word-break:keep-all} .keepbox>b{font-size:16px} .keepbox p{font-size:13.5px;line-height:1.55;margin:6px 0 2px} .keepbox small{display:block;color:#6b6459;font-size:12px;margin-top:8px}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <div id="alarm" role="status" hidden></div>
 <div id="topbar"><div id="tickwrap" role="button" tabindex="0" aria-label="내 예약 확인 열기"><span class="mine">📋 내 예약</span><div id="ticker" aria-label="접수 현황" hidden></div></div><a id="swap" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 19+ ›</a></div>
@@ -257,15 +259,19 @@ setInterval(()=>{if(!document.hidden&&tickList.length>1){tickAt++;drawTick()}},3
  // 접수 내용 + 확인 주소를 본인 문자앱이나 공유(카카오톡 나에게 등)로 남기기.
 // 주소의 #my= 뒤에는 뒷자리·확인번호가 들어 있어 누르면 바로 답글이 보임 (본인 보관용, 서버로는 안 감)
 const CHECK="https://oitkddnjs86-star.github.io/cu-reserve/#check";
-function keep(text,tail,pin){
+function keep(text,tail,pin,big){
  const link=CHECK.replace("#check","#my="+btoa(tail+"."+pin).replace(/=+$/,""));
  const body=["[CU청주우미린중앙점 예약 접수]",text,"전화 뒷자리 "+tail,"예약 상태·점주 답글 보기: "+link,"※ 확정 답글을 받아야 예약이 확정돼요.","※ 이 주소를 누르면 내 예약이 보이니 본인만 보관하세요."].join("\n");
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- const sms=el("a",{className:"keepbtn",textContent:"📲 문자로 보내기",href:"sms:"+(ios?"&":"?")+"body="+encodeURIComponent(body)});
- const share=el("button",{type:"button",className:"keepbtn",textContent:"공유·복사"});
- share.onclick=async()=>{if(navigator.share){try{await navigator.share({text:body});return}catch(e){if(e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(body);share.textContent="복사했어요"}catch(e){share.textContent="복사가 안 돼요. 화면을 캡처해 주세요"}};
- return el("div",{className:"keep"},sms,share);
+ const sms=el("a",{className:"keepbtn",textContent:"📲 문자로",href:"sms:"+(ios?"&":"?")+"body="+encodeURIComponent(body)});
+ const copy=el("button",{type:"button",className:"keepbtn",textContent:"📋 복사"});
+ const doCopy=async()=>{try{await navigator.clipboard.writeText(body);copy.textContent="복사했어요"}catch(e){copy.textContent="화면을 캡처해 주세요"}};
+ copy.onclick=doCopy;
+ const share=el("button",{type:"button",className:"keepbtn main",textContent:"🔗 내 예약 링크 보내기"});
+ share.onclick=async()=>{if(navigator.share){try{await navigator.share({text:body});return}catch(e){if(e.name==="AbortError")return}}await doCopy()};
+ const row=el("div",{className:"keep"},share,sms,copy);
+ if(!big)return row;
+ return el("div",{className:"keepbox"},el("b",{textContent:"✅ 접수됐어요. 이 링크를 꼭 남겨 두세요"}),el("p",{textContent:"링크를 눌러야 점주 답글이 보여요. 카카오톡 '나와의 채팅'이나 문자로 보내 두세요."}),row,el("small",{textContent:"링크를 누르면 내 예약이 열리니 본인만 보관하세요."}));
 }
 // 예약 한 건의 대화: 점주·손님 메시지 목록 + 댓글 입력. 픽업완료면 입력을 닫음
 function thread(m,tail,pin){
@@ -297,7 +303,7 @@ function thread(m,tail,pin){
   try{const r=await call(q);if(!r.ok){say(r.error);$("#submit").disabled=false;return}
    for(const k of Object.keys(cart))delete cart[k];mine.length=0;$("#memo").value="";save();draw();cartbox();paybox();
    say(AUTO+" '내 예약 확인'에서 같은 번호로 확인해 주세요.");
-   $("#bt").value=q.tail;$("#bp").value=q.pin;showMine([{text:q.text,time:"방금",reply:""}],q.tail,q.pin);$("#after").replaceChildren(keep(q.text,q.tail,q.pin),el("p",{textContent:"문자앱이 열리면 본인 번호를 넣어 보내 주세요. 예약 내용과 확인 주소가 남아요."}));load()}
+   $("#bt").value=q.tail;$("#bp").value=q.pin;showMine([{text:q.text,time:"방금",reply:""}],q.tail,q.pin);$("#after").replaceChildren(keep(q.text,q.tail,q.pin,true));$("#after").scrollIntoView({block:"center"});load()}
   catch(e){say("전송하지 못했어요. 잠시 후 다시 해주세요.");$("#submit").disabled=false}};
 // 최상단 줄을 누르면: 손님은 뒷자리+확인번호로 내 예약, 점주는 뒷자리를 비우고 비밀번호 → 관리 화면
 {const dlg=$("#gatedlg"), say=t=>$("#gmsg").textContent=t, HELP=$("#gmsg").textContent;
