@@ -70,6 +70,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 .keep{flex-wrap:wrap} .keepbtn.main{flex:1 0 100%;background:#c8101e;border-color:#c8101e;color:#fff;font-size:16px;padding:14px}
 .keepbox{border:2.5px solid #c8101e;border-radius:14px;background:#fff;padding:14px 12px;margin:10px 0;word-break:keep-all} .keepbox>b{font-size:16px} .keepbox p{font-size:13.5px;line-height:1.55;margin:6px 0 2px} .keepbox small{display:block;color:#6b6459;font-size:12px;margin-top:8px}
 #etabox{background:#fff7e0;border:2px solid #d99a00;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.55;word-break:keep-all} #etabox span{display:block;font-weight:800} #etabox small{display:block;font-size:12px;color:#6b6459;margin-top:4px}
+header{padding:18px 16px 10px} header h1{font-size:22px;margin-top:5px} header p{margin-top:2px;font-size:12px} header .jump{margin-top:7px;padding:4px 12px} #ask{padding:9px 10px} #ask h2{margin-bottom:6px} #ask .desc{margin-top:5px} .theme .t small.eta2{font-size:11.5px;font-weight:700;color:#8a5a00;line-height:1.35;word-break:keep-all;padding:0 6px}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>#hot:empty{display:none}#hot{background:linear-gradient(160deg,#c8102e,#7d0a1c);color:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(160,10,35,.3);word-break:keep-all}#hot .hrow{display:flex;gap:12px;align-items:center}#hot img{width:96px;height:96px;flex:none;object-fit:contain;background:#fff;border-radius:10px;cursor:zoom-in}#hot .tag{color:#ffd84d;font-weight:900;font-size:12px}#hot h2{color:#fff;font-size:16px;margin:2px 0}#hot .big{font-size:26px;font-weight:900;color:#ffd84d;line-height:1.2}#hot s{opacity:.75;font-size:12px;font-weight:500;color:#fff;margin-left:6px}#hot .sub{font-size:12px}#hot button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#ffd84d;color:#3d0510;font-weight:900;font-size:15px}#hot .step{display:flex;align-items:center;gap:10px;text-align:center}#hot .step button{flex:1}#hot .step b{min-width:60px;margin-top:8px}#hot p{font-size:10px;opacity:.8;margin-top:6px;text-align:center}</style>
 </head><body>
 <div id="alarm" role="status" hidden></div>
@@ -79,7 +80,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <section id="hot"></section>
 <section id="ask"><h2>🔎 찾는 상품이 없나요? 적어 주세요</h2>
 <form id="custom"><input id="cname" placeholder="예: 서울우유 1L" maxlength="40" aria-label="상품명"><input id="cqty" type="number" min="1" max="99" value="1" aria-label="수량"><button>담기</button></form>
-<div class="desc">담은 뒤 아래 <b>예약 담기</b>에서 접수 · 가격과 발주 가능 여부는 답글로 안내 · 담배·주류 제외</div><ul id="mine"></ul></section>
+<div class="desc">담은 뒤 <b>예약 담기</b>에서 접수 · 가격은 답글 안내 · 담배·주류 제외</div><ul id="mine"></ul></section>
 <details><summary>📌 예약 방법 (눌러서 펼쳐 보기)</summary><ol>
 <li>원하는 상품의 <b>담기</b>를 누릅니다. 목록에 없는 상품은 <b>직접 적기</b>에 써서 담아 주세요.</li>
 <li>아래 <b>예약 담기</b>를 눌러 <b>전화번호 뒷자리 4자리와 확인번호</b>를 적고 <b>접수하기</b>를 누릅니다.</li>
@@ -189,7 +190,7 @@ function draw(){
   const on=opened.has(g.name), picked=g.items.reduce((a,i)=>a+(cart[i.code]||0),0);
   const banner=el("button",{type:"button",className:"theme"+(closed?" shut":""),ariaExpanded:String(on),onclick:()=>{on?opened.delete(g.name):opened.add(g.name);draw()}},
    g.poster?el("img",{src:g.poster,alt:g.name}):el("b",{textContent:g.name}),
-   el("span",{className:"t"},...(closed?[]:[dday(g.until)]),el("small",{textContent:(closed?"예약 마감":g.when)+(picked?" · 담은 "+picked+"개":"")}),el("small",{textContent:g.items.length+"종 · "+(on?"▲ 접기":closed?"▼ 상품 보기":"▼ 눌러서 예약")})));
+   el("span",{className:"t"},...(closed?[]:[dday(g.until)]),el("small",{textContent:(closed?"예약 마감":g.when)+(picked?" · 담은 "+picked+"개":"")}),...(closed?[]:[el("small",{className:"eta2",textContent:"📦 "+g.eta})]),el("small",{textContent:g.items.length+"종 · "+(on?"▲ 접기":closed?"▼ 상품 보기":"▼ 눌러서 예약")})));
   if(!on)return [banner];
   return [banner,el("div",{className:"when",textContent:closed?"예약 마감":g.when}),el("div",{className:"desc",textContent:g.desc}),el("div",{className:"eta",textContent:"📦 예상 입고: "+g.eta}),
    ...(g.promo?[el("img",{src:g.promo,alt:g.name+" 안내 홍보물",loading:"lazy",style:"width:100%;display:block;border-radius:16px;margin-bottom:10px;cursor:zoom-in",onclick:()=>{$("#zoom img").src=g.promo;$("#zoom img").alt=g.name;show($("#zoom"))}})]:[]),
@@ -273,7 +274,7 @@ function drawTick(){
  const p=tickList[tickAt%tickList.length], state=p.state||(p.answered?"답글 완료":"확인 중");
  box.replaceChildren(el("div",{className:"tick"},el("span",{className:"tk",textContent:p.summary?p.tail+" · "+p.summary:p.tail?p.tail+" · 접수된 예약":"🔒 접수된 예약"}),el("span",{className:"st st-"+state,textContent:state})));
 }
-function ticker(list){tickList=list;drawTick()}
+function ticker(list){tickList=[];drawTick()}   // 접수 현황 흐름 숨김: 되돌리려면 tickList=list
 setInterval(()=>{if(!document.hidden&&tickList.length>1){tickAt++;drawTick()}},3000);
  const load=async()=>{try{const r=await call();alarm(r.list);ticker(r.list)}catch(e){}};
  // 접수 내용 + 확인 주소를 본인 문자앱이나 공유(카카오톡 나에게 등)로 남기기.
@@ -353,4 +354,9 @@ function thread(m,tail,pin){
   try{const [t,p]=atob(h[1]).split(".");$("#bt").value=t;$("#bp").value=p;openMine();$("#bw").requestSubmit()}catch(e){}}
  else if(location.hash==="#check")openMine();
 }
+
+{const q=new URLSearchParams(location.search);
+ if((q.get("ref")||"").startsWith("daangn"))document.querySelectorAll('a[href*="cu-liquor-dec"]').forEach(a=>(a.closest("details")||a).remove());
+ const g=q.get("g"), hit=g&&DATA.find(x=>x.name.includes(g)&&Date.now()<=Date.parse(x.until));
+ if(hit){opened.add(hit.name);draw();const b=[...document.querySelectorAll("#list button.theme")].find(x=>x.getAttribute("aria-expanded")==="true");if(b)b.scrollIntoView({block:"start"})}}
 </script><script src="xmas.js"></script></body></html>
