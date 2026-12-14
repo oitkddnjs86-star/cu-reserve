@@ -148,6 +148,7 @@ function money(){
 const opened=new Set();
 $("#vgo").onclick=()=>{DATA.filter(g=>g.name.startsWith("영상 속")).forEach(g=>opened.add(g.name));draw()};
 function draw(){
+ const vlive=DATA.some(g=>g.name.startsWith("영상 속")&&Date.now()<=Date.parse(g.until)); $("#vsec").style.display=$("#vgo").style.display=vlive?"":"none";
  const part=v=>DATA.filter(g=>g.name.startsWith("영상 속")===v&&Date.now()<=Date.parse(g.until)).flatMap(g=>{const closed=Date.now()>Date.parse(g.until), max=g.name.includes("케익")?1:20;
   const on=opened.has(g.name), picked=g.items.reduce((a,i)=>a+(cart[i.code]||0),0);
   const banner=el("button",{type:"button",className:"theme"+(closed?" shut":""),ariaExpanded:String(on),onclick:()=>{on?opened.delete(g.name):opened.add(g.name);draw()}},
@@ -207,7 +208,7 @@ function paybox(){
 function openSheet(){if($("#sheet").open)return;cartbox();paybox();msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))}
 function openMine(){openSheet();$("#board").scrollIntoView()}
 $("#open").onclick=openSheet; $("#openMine").onclick=openMine; $("#clear").onclick=clearAll; $("#bjump").onclick=e=>{e.preventDefault();openMine()};
-$("#share").onclick=async()=>{const url=location.href.split("#")[0];if(navigator.share){try{await navigator.share({title:document.title,url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);$("#share").textContent="복사됨"}catch(e){prompt("주소를 복사해 주세요",url)}}};
+$("#share").onclick=async()=>{const url="https://is.gd/cuwoomi";if(navigator.share){try{await navigator.share({title:document.title,url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);$("#share").textContent="복사됨"}catch(e){prompt("주소를 복사해 주세요",url)}}};
 $("#custom").onsubmit=ev=>{ev.preventDefault();const name=$("#cname").value.trim(), qty=Math.max(1,Math.min(99,parseInt($("#cqty").value)||1));if(!name)return;mine.push({name,qty});$("#cname").value="";$("#cqty").value=1;save();draw()};
 function show(d){d.showModal();history.pushState({dlg:1},"")}
 const shut=()=>history.state&&history.state.dlg?history.back():document.querySelectorAll("dialog[open]").forEach(d=>d.close());
@@ -306,4 +307,4 @@ function thread(m,tail,pin){
   try{const [t,p]=atob(h[1]).split(".");$("#bt").value=t;$("#bp").value=p;openMine();$("#bw").requestSubmit()}catch(e){}}
  else if(location.hash==="#check")openMine();
 }
-</script></body></html>
+</script><script src="xmas.js"></script></body></html>
