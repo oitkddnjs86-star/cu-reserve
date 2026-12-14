@@ -66,6 +66,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 .qb{flex:none;width:auto;min-width:36px;height:36px;margin:0;padding:0 10px;border:0;border-radius:9px;background:#efe8dc;color:#222;font:inherit;font-weight:800}
 .dday{display:inline-block;font-style:normal;font-size:12px;font-weight:900;border-radius:20px;padding:2px 10px;margin:0 0 3px;background:#efe8dc;color:#5b5348}.dday.soon{background:#c8101e;color:#fff}
 #ask{background:#fff;border:1.5px solid #2c241a;border-radius:14px;padding:11px 12px;margin-bottom:10px} #ask h2{font-size:15px;margin:0 0 8px} #ask input{background:#faf7f1} #ask .desc{font-size:12px;margin:7px 0 0}
+.more2{margin-top:8px;padding:8px 12px;font-size:13px} .more2 summary{font-weight:800}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <div id="alarm" role="status" hidden></div>
 <div id="topbar"><div id="tickwrap" role="button" tabindex="0" aria-label="내 예약 확인 열기"><span class="mine">📋 내 예약</span><div id="ticker" aria-label="접수 현황" hidden></div></div><a id="swap" href="https://oitkddnjs86-star.github.io/cu-liquor-dec/">🍷 주류 19+ ›</a></div>
@@ -101,7 +102,7 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 <form id="order" style="margin-top:12px">
 <div class="two"><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="pin" type="password" placeholder="확인번호 4~8자리" maxlength="8" inputmode="numeric" autocomplete="new-password" aria-label="확인번호"></div>
 <input id="memo" placeholder="요청 메모 (선택 · 문의만 적어도 됩니다)" maxlength="100" aria-label="요청 메모" style="margin-top:6px">
-<textarea id="msg" readonly aria-label="접수 내용" style="margin-top:6px"></textarea>
+<details class="more2"><summary>접수 내용 보기</summary><textarea id="msg" readonly aria-label="접수 내용" style="margin-top:6px"></textarea></details>
 <p id="said" role="status">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
 <div id="after"></div>
 <p class="pub">접수하면 <b>뒷자리 4자리 · 첫 상품명 외 몇 개 · 진행상태</b>가 접수 목록에 보여요. 상세 내용과 대화는 점주와 본인만 봅니다.</p>
@@ -199,7 +200,7 @@ function cartbox(){
  const sm=textContent=>el("span",{textContent,style:"display:block;color:#6b6459;font-size:12px"});
  const btn=(textContent,ariaLabel,onclick)=>el("button",{type:"button",textContent,ariaLabel,onclick,className:"qb"});
  const rows=ALL.filter(i=>cart[i.code]).map(i=>{const n=cart[i.code], max=i.max||(i.group.includes("케익")?1:20), to=v=>{v=Math.max(0,Math.min(v,max));v?cart[i.code]=v:delete cart[i.code];redo()}, l=low(i);
-  return el("div",{className:"line"},el("div",{},el("b",{textContent:i.name}),sm((i.normal>i.price?"정상가 "+won(i.normal)+" · 행사가 ":"판매가 ")+won(i.price)),sm("최저 "+won(l.v)+" ("+l.m+") · 1개 기준"),sm("담은 금액 "+won(i.price*n))),
+  return el("div",{className:"line"},el("div",{},el("b",{textContent:i.name}),sm("1개 "+won(i.price)+(l.v<i.price?" · "+l.m+" "+won(l.v):""))),
    btn("−",i.name+" 빼기",()=>to(n-1)),el("span",{textContent:n}),btn("+",i.name+" 더하기",()=>to(n+1)))});
  mine.forEach((m,k)=>rows.push(el("div",{className:"line"},el("div",{},el("b",{textContent:m.name+" "+m.qty+"개"}),sm("직접 적은 상품 · 가격은 확인 후 안내")),btn("삭제",m.name+" 삭제",()=>{mine.splice(k,1);redo()}))));
  if(!rows.length)rows.push(el("p",{textContent:"담은 상품이 없어요.",style:"padding:18px 0"}));
@@ -207,12 +208,16 @@ function cartbox(){
 }
 // 접수 화면의 결제 안내
 function paybox(){
- const $m=money(), box=$("#paybox"); box.replaceChildren(); if(!$m.sel.length)return;
- $m.groups.forEach(g=>box.append(el("div",{className:"grp"},el("b",{textContent:g.m==="청주페이"?"청주페이 결제 시 (체감가)":g.m+" 결제 시"}),el("span",{textContent:Object.entries(g.items).map(([name,x])=>name+" "+x.q+"개 → "+won(x.pay)+(x.over?" (할인 한도 초과)":"")+"\n  "+$m.info[name]).join("\n"),style:"white-space:pre-line"}),el("strong",{textContent:won(g.pay)}))));
+ const $m=money(), box=$("#paybox"), was=!!box.querySelector("details[open]"); box.replaceChildren(); if(!$m.sel.length)return;
  const row=(a,b,c)=>el("div",{className:"tot"+(c?" "+c:"")},el("span",{textContent:a}),el("b",{textContent:b}));
- box.append(row("일반 결제 시",won($m.total)),row("나눠 결제 시 최종가",won($m.pay),"hi"));
- if($m.groups.length>1)box.append(el("div",{className:"sumf",textContent:"= "+$m.groups.map(g=>won(g.pay)).join(" + ")}));
- box.append(row("청주페이 한 번에 결제 시 체감가",won(Math.round($m.total*0.9))));
+ box.append(row("일반 결제 시",won($m.total)));
+ if($m.pay<$m.total)box.append(row("나눠 결제 시 최종가",won($m.pay),"hi"));
+ const over=$m.groups.some(g=>Object.values(g.items).some(x=>x.over));
+ const more=el("details",{className:"more2",open:was},el("summary",{textContent:"결제수단별 금액 보기"+(over?" (할인 한도 초과 있음)":"")}));
+ $m.groups.forEach(g=>more.append(el("div",{className:"grp"},el("b",{textContent:g.m==="청주페이"?"청주페이 결제 시 (체감가)":g.m+" 결제 시"}),el("span",{textContent:Object.entries(g.items).map(([name,x])=>name+" "+x.q+"개 → "+won(x.pay)+(x.over?" (할인 한도 초과)":"")+"\n  "+$m.info[name]).join("\n"),style:"white-space:pre-line"}),el("strong",{textContent:won(g.pay)}))));
+ if($m.groups.length>1)more.append(el("div",{className:"sumf",textContent:"= "+$m.groups.map(g=>won(g.pay)).join(" + ")}));
+ more.append(row("청주페이 한 번에 결제 시 체감가",won(Math.round($m.total*0.9))));
+ box.append(more);
 }
 function openSheet(){if($("#sheet").open)return;cartbox();paybox();msg();$("#after").replaceChildren();$("#said").textContent="확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.";$("#submit").disabled=false;show($("#sheet"))}
 function openMine(){openSheet();$("#board").scrollIntoView()}
