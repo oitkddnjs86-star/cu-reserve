@@ -72,6 +72,8 @@ footer{max-width:760px;margin:20px auto 0;padding:0 16px;font-size:12px;color:#8
 #etabox{background:#fff7e0;border:2px solid #d99a00;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.55;word-break:keep-all} #etabox span{display:block;font-weight:800} #etabox small{display:block;font-size:12px;color:#6b6459;margin-top:4px}
 header{padding:18px 16px 10px} header h1{font-size:22px;margin-top:5px} header p{margin-top:2px;font-size:12px} header .jump{margin-top:7px;padding:4px 12px} #ask{padding:9px 10px} #ask h2{margin-bottom:6px} #ask .desc{margin-top:5px} .theme .t small.eta2{font-size:11.5px;font-weight:700;color:#8a5a00;line-height:1.35;word-break:keep-all;padding:0 6px}
 #sheet.mineonly #cartbox,#sheet.mineonly #paybox,#sheet.mineonly #order{display:none}
+#store{border:2px solid #b4232a;border-radius:12px;padding:8px 10px;margin:8px 0;word-break:keep-all;text-align:left} #store legend{font-weight:900;font-size:14px;padding:0 4px} #store label{display:inline-block;margin-right:14px;font-weight:800;font-size:14px;padding:4px 0} #store input{width:auto} #store small{display:block;font-size:12px;line-height:1.5;opacity:.75;margin-top:4px}
+#sheet.mineonly #store{display:none}
 </style><script data-goatcounter="https://wontk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>#hot:empty{display:none}#hot{background:linear-gradient(160deg,#c8102e,#7d0a1c);color:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(160,10,35,.3);word-break:keep-all}#hot .hrow{display:flex;gap:12px;align-items:center}#hot img{width:96px;height:96px;flex:none;object-fit:contain;background:#fff;border-radius:10px;cursor:zoom-in}#hot .tag{color:#ffd84d;font-weight:900;font-size:12px}#hot h2{color:#fff;font-size:16px;margin:2px 0}#hot .big{font-size:26px;font-weight:900;color:#ffd84d;line-height:1.2}#hot s{opacity:.75;font-size:12px;font-weight:500;color:#fff;margin-left:6px}#hot .sub{font-size:12px}#hot button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#ffd84d;color:#3d0510;font-weight:900;font-size:15px}#hot .step{display:flex;align-items:center;gap:10px;text-align:center}#hot .step button{flex:1}#hot .step b{min-width:60px;margin-top:8px}#hot p{font-size:10px;opacity:.8;margin-top:6px;text-align:center}</style>
 </head><body>
 <div id="alarm" role="status" hidden></div>
@@ -115,6 +117,7 @@ w.querySelectorAll(":scope>div[data-g]").forEach(function(d){d.hidden=!!g&&d.get
 <form id="order" style="margin-top:12px">
 <div class="two"><input id="who" placeholder="전화번호 뒷자리 4자리" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="전화번호 뒷자리 4자리"><input id="pin" type="password" placeholder="확인번호 4~8자리" maxlength="8" inputmode="numeric" autocomplete="new-password" aria-label="확인번호"></div>
 <input id="memo" placeholder="요청 메모 (선택 · 문의만 적어도 됩니다)" maxlength="100" aria-label="요청 메모" style="margin-top:6px">
+<fieldset id="store"><legend>픽업 점포를 골라 주세요</legend><label><input type="radio" name="store" value="CU 청주우미린중앙점"> 우미린중앙점</label><label><input type="radio" name="store" value="CU 문화스타점"> 문화스타점</label><small>행사·가격·입고 예정일은 우미린중앙점 기준이에요. 문화스타점은 확인해 답글로 알려드려요.</small></fieldset>
 <details class="more2"><summary>접수 내용 보기</summary><textarea id="msg" readonly aria-label="접수 내용" style="margin-top:6px"></textarea></details>
 <p id="said" role="status">확인번호는 답글을 볼 때 필요해요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
 <div id="after"></div>
@@ -219,7 +222,7 @@ function msg(){
  const eb=$("#etabox"); eb.hidden=!eta.length;
  eb.replaceChildren(el("b",{textContent:"📦 예상 입고 (접수 전에 확인해 주세요)"}),...eta.map(t=>el("span",{textContent:t})),el("small",{textContent:"확정 답글을 받아야 예약이 확정돼요. 접수 뒤 '내 예약 링크'로 답글을 꼭 확인해 주세요."}));
  $("#msg").value=["[예약]",...sel.map(i=>`· ${i.name} ${cart[i.code]}개`),...mine.map(m=>`· (직접) ${m.name} ${m.qty}개`),
-  ...(sel.length?[...$m.groups.map(g=>`${g.m}${g.m==="청주페이"?" 체감":""} ${won(g.pay)}`),`일반 결제 ${won($m.total)}`,`나눠 결제 ${won($m.pay)}`,`청주페이 한번에 체감 ${won(Math.round($m.total*0.9))}`]:[]),...(eta.length?["[예상 입고]",...eta]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
+  ...(sel.length?[...$m.groups.map(g=>`${g.m}${g.m==="청주페이"?" 체감":""} ${won(g.pay)}`),`일반 결제 ${won($m.total)}`,`나눠 결제 ${won($m.pay)}`,`청주페이 한번에 체감 ${won(Math.round($m.total*0.9))}`]:[]),...(document.querySelector('input[name="store"]:checked')?[`픽업: ${document.querySelector('input[name="store"]:checked').value}`]:[]),...(eta.length?["[예상 입고]",...eta]:[]),...($("#memo").value.trim()?[`메모: ${$("#memo").value.trim()}`]:[])].join("\n");
  // 게시판은 300자까지: 넘치면 예상 입고 안내는 빼고 접수 (페이지에는 그대로 보임)
  if($("#msg").value.length>300&&eta.length){const all=$("#msg").value, from=all.indexOf("[예상 입고]"), memoAt=all.indexOf("메모: ",from);$("#msg").value=(all.slice(0,from)+(memoAt<0?"":all.slice(memoAt))).trim()}
 }
@@ -315,9 +318,12 @@ function thread(m,tail,pin){
  box.append(form,note);return box;
 }
  const showMine=(list,tail,pin)=>$("#mylist").replaceChildren(...list.map(m=>el("li",{},m.text,el("small",{textContent:m.time}),thread(m,tail,pin),keep(m.text,tail,pin))));
+ try{const v=localStorage.getItem("liq-store"),r=v&&document.querySelector('input[name="store"][value="'+v+'"]');if(r)r.checked=true}catch(e){}
+ $("#store").onchange=ev=>{try{localStorage.setItem("liq-store",ev.target.value)}catch(e){}msg()};
  $("#order").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("#said").textContent=t;
   const q={action:"write",tail:$("#who").value,pin:$("#pin").value,text:$("#msg").value,show:true};
   if(!Object.keys(cart).length&&!mine.length&&!$("#memo").value.trim())return say("상품을 담거나 요청 메모를 적어 주세요.");
+  if(!document.querySelector('input[name="store"]:checked'))return say("픽업 점포를 골라 주세요.");
   if(q.tail.length!==4)return say("전화번호 뒷자리 4자리를 입력해 주세요.");
   if(q.pin.length<4)return say("확인번호 숫자 4~8자리를 정해 주세요.");
   if(q.text.length>300)return say("상품이 많아요. 나눠서 접수해 주세요.");
